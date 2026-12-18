@@ -1,0 +1,48 @@
+---
+import { type Locale } from '../../config/site';
+import { t } from '../../i18n';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import CtaSection from '../CtaSection.astro';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+
+const c = t(locale, 'companies');
+const cta = t(locale, 'home.cta');
+---
+<Breadcrumbs locale={locale} routeKey="vareSelskap" title={c.h1} crumbLabel={c.breadcrumb} />
+
+<section class="bg-white px-5 md:px-section-x py-11 md:py-section-y">
+  <div class="max-w-[760px]">
+    <p class="text-body-lg leading-[1.7] text-content-body-strong mt-0 mb-6">{c.lead}</p>
+    {c.body.map((p: string) => (
+      <p class="text-body leading-[1.7] text-content-body mt-0 mb-4">{p}</p>
+    ))}
+  </div>
+</section>
+
+{/* ISO band */}
+<section class="bg-ink-850 px-5 md:px-section-x py-11 md:py-section-y">
+  <h2 class="font-extrabold text-[24px] md:text-h3 leading-[1.05] uppercase m-0 mb-4 text-white">{c.isoHeading}</h2>
+  <p class="text-body text-content-on-dark-body max-w-[70ch] mt-0 mb-7">{c.isoLead}</p>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[14px]">
+    {c.isoItems.map((item: string) => (
+      <div class="bg-white/5 border border-white/[0.14] rounded-lg px-5 py-4 font-semibold text-body-sm text-white">{item}</div>
+    ))}
+  </div>
+</section>
+
+{/* Companies list */}
+<section class="bg-surface-light px-5 md:px-section-x py-11 md:py-section-y border-t border-line-light">
+  <h2 class="font-extrabold text-[27px] md:text-h2 leading-none uppercase m-0 mb-9 text-content-strong">{c.listHeading}</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[14px]">
+    {c.list.map((co: any) => (
+      <div class="bg-white border border-line-light rounded-lg px-[22px] py-[18px]">
+        <div class="font-bold text-body leading-[1.3] text-content-strong">{co.name}</div>
+        <div class="font-semibold text-label tracking-[0.1em] uppercase text-brand mt-[6px]">{co.note}</div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<CtaSection locale={locale} heading={cta.heading} body={cta.body} />

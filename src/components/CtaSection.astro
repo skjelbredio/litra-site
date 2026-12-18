@@ -1,0 +1,18 @@
+---
+import { type Locale } from '../config/site';
+import { t, routePath } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  heading: string;
+  body: string;
+}
+const { locale, heading, body } = Astro.props;
+const contactHref = routePath('kontakt', locale);
+const contactLabel = t(locale, 'buttons.contactUs');
+---
+<section class="bg-ink-850 text-center px-5 md:px-section-x py-12 md:py-cta-y">
+  <h2 class="font-extrabold text-[27px] md:text-[40px] leading-[1.04] uppercase m-0 mb-4 text-white">{heading}</h2>
+  <p class="text-body text-content-on-dark-body max-w-[48ch] mx-auto mb-[30px]">{body}</p>
+  <a href={contactHref} class="inline-flex items-center bg-brand-red text-white font-bold text-[14px] tracking-button uppercase px-8 py-[17px] rounded-xs hover:bg-[#b8002a] transition-colors" style="text-shadow: 0 0 1px #000; color: #fff;">{contactLabel}</a>
+</section>

@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AboutBody from '../../components/pages/AboutBody.astro';
+import { seo } from '../../i18n/seo';
+import { pageLd } from '../../i18n/schema';
+
+const locale = 'en';
+const meta = seo('omOss', locale);
+const jsonLd = [pageLd(locale, 'AboutPage', meta.title, 'omOss')];
+---
+<BaseLayout locale={locale} routeKey="omOss" title={meta.title} description={meta.description} ogImage={meta.ogImage} jsonLd={jsonLd}>
+  <AboutBody locale={locale} />
+</BaseLayout>

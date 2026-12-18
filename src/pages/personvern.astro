@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PersonvernBody from '../components/pages/PersonvernBody.astro';
+import { seo } from '../i18n/seo';
+import { pageLd } from '../i18n/schema';
+
+const locale = 'nb';
+const meta = seo('personvern', locale);
+const jsonLd = [pageLd(locale, 'WebPage', meta.title, 'personvern')];
+---
+<BaseLayout locale={locale} routeKey="personvern" title={meta.title} description={meta.description} ogImage={meta.ogImage} jsonLd={jsonLd}>
+  <PersonvernBody locale={locale} />
+</BaseLayout>

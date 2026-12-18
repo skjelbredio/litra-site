@@ -1,0 +1,43 @@
+---
+// Button / link primitive. Variants: primary (solid red), outline-dark (on dark),
+// outline-light (on light), text (underline-accent link), modal (opens quote modal).
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'outline-dark' | 'outline-light' | 'text';
+  asModalTrigger?: boolean; // renders a <button data-quote-open> to open the Typeform modal
+  class?: string;
+  target?: string;
+  rel?: string;
+  ariaLabel?: string;
+}
+const {
+  href, variant = 'primary', asModalTrigger = false,
+  class: cls = '', target, rel, ariaLabel,
+} = Astro.props;
+
+const base =
+  'inline-flex items-center gap-2 font-bold uppercase tracking-button leading-none transition-colors';
+
+const variants: Record<string, string> = {
+  primary: 'bg-brand text-white px-7 py-[16px] rounded-xs hover:bg-[#b8002a]',
+  'outline-dark':
+    'border-control border-white/55 text-white px-7 py-[14px] rounded-xs hover:bg-white/10',
+  'outline-light':
+    'border-control border-line-mid text-content-strong px-7 py-[14px] rounded-xs hover:bg-surface-light',
+  text:
+    'text-current border-b-2 border-brand pb-[6px] text-nav tracking-label hover:text-brand',
+};
+
+const classes = `${base} ${variants[variant]} text-[14px] ${cls}`;
+// Branded (solid red) buttons get a subtle dark text-shadow for legibility.
+const style = variant === 'primary' ? 'text-shadow: 0 0 1px #000; color: #fff;' : undefined;
+---
+{asModalTrigger ? (
+  <button type="button" data-quote-open class={`${classes} cursor-pointer`} style={style} aria-label={ariaLabel}>
+    <slot />
+  </button>
+) : (
+  <a href={href} class={classes} style={style} target={target} rel={rel} aria-label={ariaLabel}>
+    <slot />
+  </a>
+)}

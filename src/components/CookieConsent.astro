@@ -1,0 +1,222 @@
+---
+import { type Locale } from '../config/site';
+import { t } from '../i18n';
+import { routePath } from '../i18n';
+import { GA_MEASUREMENT_ID } from '../config/site';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+
+const cc = t(locale, 'cookieConsent');
+const policyHref = routePath('personvern', locale);
+const gaId = GA_MEASUREMENT_ID;
+---
+<aside
+  id="lst-cc"
+  class="lst-cc"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="lst-cc-title"
+  aria-describedby="lst-cc-body"
+  hidden
+>
+  <h2 id="lst-cc-title" class="lst-cc-title">{cc.banner.title}</h2>
+  <p id="lst-cc-body" class="lst-cc-body">
+    {cc.banner.body} <a href={policyHref} class="lst-cc-link">{cc.banner.policyLink}</a>
+  </p>
+
+  {/* Banner actions */}
+  <div class="lst-cc-actions" data-cc-view="banner">
+    <button type="button" data-cc="accept" class="lst-cc-btn lst-cc-primary">{cc.banner.acceptAll}</button>
+    <button type="button" data-cc="reject" class="lst-cc-btn lst-cc-secondary">{cc.banner.rejectAll}</button>
+    <button type="button" data-cc="customize" class="lst-cc-btn lst-cc-text">{cc.banner.customize}</button>
+  </div>
+
+  {/* Customize panel */}
+  <form class="lst-cc-customize" data-cc-view="customize" hidden>
+    <fieldset class="lst-cc-fieldset">
+      <legend class="lst-cc-legend">{cc.customize.necessary.title}</legend>
+      <label class="lst-cc-row">
+        <input type="checkbox" checked disabled />
+        <span class="lst-cc-state">{cc.customize.necessary.state}</span>
+      </label>
+      <p class="lst-cc-fbody">{cc.customize.necessary.body}</p>
+    </fieldset>
+    <fieldset class="lst-cc-fieldset">
+      <legend class="lst-cc-legend">{cc.customize.analytics.title}</legend>
+      <label class="lst-cc-row lst-cc-switch">
+        <input type="checkbox" name="analytics" role="switch" aria-label={cc.customize.analytics.title} data-cc-analytics />
+        <span class="lst-cc-track" aria-hidden="true"></span>
+      </label>
+      <p class="lst-cc-fbody">{cc.customize.analytics.body}</p>
+    </fieldset>
+    <div class="lst-cc-actions">
+      <button type="button" data-cc="save" class="lst-cc-btn lst-cc-primary">{cc.customize.save}</button>
+      <button type="button" data-cc="accept" class="lst-cc-btn lst-cc-secondary">{cc.customize.acceptAll}</button>
+      <button type="button" data-cc="reject" class="lst-cc-btn lst-cc-text">{cc.customize.rejectAll}</button>
+    </div>
+  </form>
+</aside>
+
+<style>
+  .lst-cc {
+    position: fixed; left: 16px; bottom: 16px; z-index: 1100;
+    width: min(460px, calc(100vw - 32px));
+    background: #fff; color: var(--text-body);
+    border: 1px solid var(--line-light); border-radius: 8px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.5);
+    padding: 22px 22px 18px;
+  }
+  .lst-cc[hidden] { display: none; }
+  .lst-cc-title { font: 700 19px/1.2 var(--font-sans); color: var(--text-strong); margin: 0 0 8px; }
+  .lst-cc-body { font-size: 14px; line-height: 1.6; color: var(--text-body); margin: 0 0 16px; }
+  .lst-cc-link { color: var(--brand-red); text-decoration: underline; }
+
+  .lst-cc-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .lst-cc-btn {
+    font: 700 12px/1 var(--font-sans); letter-spacing: .12em; text-transform: uppercase;
+    padding: 12px 16px; min-height: 44px; border-radius: 2px; cursor: pointer; border: 1.5px solid transparent;
+  }
+  .lst-cc-primary { background: var(--brand-red); color: #fff; }
+  .lst-cc-primary:hover { background: #1d3570; }
+  /* Reject = EQUAL visual weight to accept (no dark pattern) */
+  .lst-cc-secondary { background: #fff; color: var(--text-strong); border-color: var(--line-mid); }
+  .lst-cc-secondary:hover { background: var(--surface-light); }
+  .lst-cc-text { background: transparent; color: var(--text-body); border-color: transparent; text-decoration: underline; padding: 12px 8px; }
+
+  .lst-cc-customize { margin-top: 4px; }
+  .lst-cc-fieldset { border: 1px solid var(--line-light); border-radius: 6px; padding: 14px 16px; margin: 0 0 12px; }
+  .lst-cc-legend { font: 700 13px/1 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--text-strong); padding: 0 6px; }
+  .lst-cc-row { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
+  .lst-cc-state { font-size: 13px; color: var(--text-muted); }
+  .lst-cc-fbody { font-size: 13px; line-height: 1.55; color: var(--text-body); margin: 6px 0 0; }
+
+  /* Accessible toggle switch (analytics) */
+  .lst-cc-switch input { position: absolute; opacity: 0; width: 44px; height: 24px; margin: 0; cursor: pointer; }
+  .lst-cc-track {
+    position: relative; width: 44px; height: 24px; border-radius: 999px; background: var(--line-mid);
+    transition: background .15s ease; flex: none;
+  }
+  .lst-cc-track::after {
+    content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px;
+    border-radius: 50%; background: #fff; transition: transform .15s ease; box-shadow: 0 1px 2px rgba(0,0,0,.3);
+  }
+  .lst-cc-switch input:checked + .lst-cc-track { background: var(--brand-red); }
+  .lst-cc-switch input:checked + .lst-cc-track::after { transform: translateX(20px); }
+  .lst-cc-switch input:focus-visible + .lst-cc-track { outline: 3px solid var(--brand-red); outline-offset: 2px; }
+
+  @media (max-width: 480px) {
+    .lst-cc { left: 8px; right: 8px; bottom: 8px; width: auto; }
+  }
+</style>
+
+<script is:inline define:vars={{ gaId }}>
+  (function () {
+    var KEY = 'lst_consent';
+    var VERSION = 1;
+    var el = document.getElementById('lst-cc');
+    if (!el) return;
+
+    var bannerView = el.querySelector('[data-cc-view="banner"]');
+    var customizeView = el.querySelector('[data-cc-view="customize"]');
+    var analyticsToggle = el.querySelector('[data-cc-analytics]');
+    var lastFocus = null;
+
+    function gtag() { window.dataLayer.push(arguments); }
+
+    function readStored() {
+      try { return JSON.parse(localStorage.getItem(KEY) || 'null'); }
+      catch (e) { return null; }
+    }
+    function store(analytics) {
+      try { localStorage.setItem(KEY, JSON.stringify({ analytics: !!analytics, ts: Date.now(), v: VERSION })); }
+      catch (e) {}
+    }
+
+    function applyConsent(analytics) {
+      gtag('consent', 'update', { analytics_storage: analytics ? 'granted' : 'denied' });
+      if (analytics) loadGA();
+    }
+
+    var gaLoaded = false;
+    function loadGA() {
+      if (gaLoaded || !gaId) return;
+      gaLoaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', gaId, { anonymize_ip: true });
+    }
+
+    // --- view + open/close ---
+    function showBanner() { bannerView.hidden = false; customizeView.hidden = true; }
+    function showCustomize(prefill) {
+      bannerView.hidden = true; customizeView.hidden = false;
+      var stored = readStored();
+      analyticsToggle.checked = prefill && stored ? !!stored.analytics : false;
+    }
+    function open(view) {
+      lastFocus = document.activeElement;
+      el.hidden = false;
+      if (view === 'customize') showCustomize(true); else showBanner();
+      var focusTarget = el.querySelector('button, [href], input:not([disabled])');
+      if (focusTarget) focusTarget.focus();
+      document.addEventListener('keydown', onKeydown, true);
+    }
+    function close() {
+      el.hidden = true;
+      document.removeEventListener('keydown', onKeydown, true);
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    function onKeydown(e) {
+      if (e.key === 'Tab') { trapFocus(e); return; }
+      if (e.key === 'Escape') {
+        // Esc: in customize → back to banner; on first banner → no-op (force a choice);
+        // when reopened (already consented) → close.
+        if (!customizeView.hidden) { showBanner(); e.preventDefault(); return; }
+        if (readStored()) close();
+        else e.preventDefault();
+      }
+    }
+    function trapFocus(e) {
+      var f = el.querySelectorAll('button, [href], input:not([disabled])');
+      var list = Array.prototype.filter.call(f, function (n) { return n.offsetParent !== null; });
+      if (!list.length) return;
+      var first = list[0], last = list[list.length - 1];
+      if (e.shiftKey && document.activeElement === first) { last.focus(); e.preventDefault(); }
+      else if (!e.shiftKey && document.activeElement === last) { first.focus(); e.preventDefault(); }
+    }
+
+    // --- actions ---
+    el.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-cc]');
+      if (!t) return;
+      var action = t.getAttribute('data-cc');
+      if (action === 'accept') { store(true); applyConsent(true); close(); }
+      else if (action === 'reject') { store(false); applyConsent(false); close(); }
+      else if (action === 'customize') { showCustomize(true); }
+      else if (action === 'save') {
+        var a = !!(analyticsToggle && analyticsToggle.checked);
+        store(a); applyConsent(a); close();
+      }
+    });
+
+    // Footer "Cookie settings" reopens in customize view (pre-filled).
+    document.addEventListener('click', function (e) {
+      var opener = e.target.closest('[data-cc-open]');
+      if (opener) { e.preventDefault(); open('customize'); }
+    });
+
+    // --- init ---
+    var stored = readStored();
+    if (stored && stored.v === VERSION) {
+      // Re-apply saved choice (default block already set in <head>).
+      applyConsent(!!stored.analytics);
+    } else {
+      open('banner'); // first visit / version bump
+    }
+  })();
+</script>

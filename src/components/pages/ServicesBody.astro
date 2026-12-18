@@ -1,0 +1,45 @@
+---
+import { type Locale, type RouteKey } from '../../config/site';
+import { t, routePath } from '../../i18n';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import CtaSection from '../CtaSection.astro';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+
+const heading = t(locale, 'services.heading');
+const lead = t(locale, 'services.lead');
+const items = t(locale, 'services.items');
+const cta = t(locale, 'home.cta');
+const readMore = t(locale, 'buttons.readMore');
+
+const ROUTE_BY_KEY: Record<string, RouteKey> = {
+  termo: 'tjenesterTermo', gass: 'tjenesterGass', tank: 'tjenesterTank',
+  torrbulk: 'tjenesterTorrbulk', logistikk: 'tjenesterLogistikk', miljo: 'tjenesterMiljo',
+};
+---
+<Breadcrumbs locale={locale} routeKey="tjenester" title={heading} crumbLabel={heading} />
+
+<section class="bg-white px-5 md:px-section-x py-11 md:py-section-y">
+  <p class="text-body-lg leading-[1.7] text-content-body-strong max-w-[78ch] mt-0 mb-10">{lead}</p>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[18px]">
+    {items.map((it: any) => (
+      <a href={routePath(ROUTE_BY_KEY[it.key], locale)} class="group bg-white border border-line-light rounded-lg overflow-hidden flex flex-col hover:border-brand transition-colors">
+        <div class="relative overflow-hidden aspect-[2/1]">
+          <img src={it.image.src} alt={it.image.alt} width="450" height="225" loading="lazy"
+               class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" />
+        </div>
+        <div class="p-[22px_22px_24px] flex flex-col gap-2">
+          <h2 class="font-extrabold text-h6 leading-[1.15] uppercase m-0 text-content-strong group-hover:text-brand transition-colors">{it.title}</h2>
+          <p class="text-body-sm leading-[1.65] text-content-body m-0">{it.text}</p>
+          <span class="mt-2 inline-flex items-center gap-[7px] font-bold text-eyebrow tracking-button uppercase text-brand">
+            {readMore}
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>
+
+<CtaSection locale={locale} heading={cta.heading} body={cta.body} />

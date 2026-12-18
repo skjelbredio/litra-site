@@ -1,0 +1,621 @@
+{
+  "$meta": {
+    "note": "Norsk (default). Nøkler 1:1 med en.json. Innhold hentet fra litra.no (nov 2026)."
+  },
+  "site": {
+    "name": "Litra AS",
+    "shortName": "Litra",
+    "orgNumber": "911 943 441",
+    "tagline": "Ustoppelig siden 1917. Et av Norges eldste og største transportkonsern.",
+    "copyright": "© Litra AS. Alle rettigheter reservert."
+  },
+  "offices": {
+    "main": {
+      "label": "Hovedkontor",
+      "address": "Leinskogen 9B, 2360 Rudshøgda",
+      "postAddress": "Postboks 58, 2361 Rudshøgda",
+      "phoneDisplay": "+47 61 26 66 00",
+      "phoneHref": "tel:+4761266600",
+      "email": "post@litra.no"
+    }
+  },
+  "nav": {
+    "forside": "Forside",
+    "tjenester": "Tjenester",
+    "vareSelskap": "Våre selskap",
+    "omOss": "Om oss",
+    "jobbeHer": "Jobbe her",
+    "kontakt": "Kontakt oss",
+    "ariaPrimary": "Hovedmeny",
+    "ariaMenuToggle": "Åpne meny"
+  },
+  "header": {
+    "cta": "Kontakt oss"
+  },
+  "buttons": {
+    "contactUs": "Kontakt oss",
+    "ourServices": "Våre tjenester",
+    "allServices": "Alle tjenester",
+    "moreAboutUs": "Mer om oss",
+    "openPositions": "Ledige stillinger",
+    "readMore": "Les mer"
+  },
+  "footer": {
+    "tagline": "Litra AS — ledende innen transporttjenester i Norge og Skandinavia siden 1917.",
+    "org": "Org.nr NO 911 943 441",
+    "companiesHeading": "Våre selskap",
+    "servicesHeading": "Tjenester",
+    "contactHeading": "Kontakt",
+    "invoiceEmailLabel": "Faktura på e-post",
+    "links": {
+      "cookieSettings": "Informasjonskapsler",
+      "privacy": "Personvern og cookies"
+    }
+  },
+  "cookieConsent": {
+    "banner": {
+      "title": "Vi bruker informasjonskapsler",
+      "body": "Vi bruker informasjonskapsler for å analysere trafikk og forbedre nettsiden. Analyse aktiveres kun med ditt samtykke.",
+      "policyLink": "Les personvern- og cookie-erklæringen",
+      "acceptAll": "Godta alle",
+      "rejectAll": "Avvis alle",
+      "customize": "Tilpass"
+    },
+    "customize": {
+      "necessary": {
+        "title": "Nødvendige",
+        "state": "Alltid på",
+        "body": "Kreves for at nettsiden skal fungere. Kan ikke slås av."
+      },
+      "analytics": {
+        "title": "Analyse",
+        "body": "Hjelper oss å forstå hvordan siden brukes (Google Analytics)."
+      },
+      "save": "Lagre valg",
+      "acceptAll": "Godta alle",
+      "rejectAll": "Avvis alle"
+    }
+  },
+  "home": {
+    "hero": {
+      "kicker": "Litra AS — siden 1917",
+      "headlineLine1": "Ustoppelig",
+      "headlineLine2": "med Litra",
+      "lead": "Oppdag kraften i vår tradisjon og innovasjon. Litra AS, et av Norges eldste og mest respekterte transportselskaper, strekker seg over 100 år med erfaring og har utviklet seg til å bli en ledende aktør i Skandinavia.",
+      "image": {
+        "src": "/assets/hero-litra-termo.jpg",
+        "alt": "Litra Termo-vogntog på norsk landevei"
+      }
+    },
+    "stats": [
+      {
+        "value": "1917",
+        "label": "Etablert"
+      },
+      {
+        "value": "770+",
+        "label": "Ansatte i Norden"
+      },
+      {
+        "value": "4",
+        "label": "Land: NO, SE, DK, FI"
+      },
+      {
+        "value": "ISO",
+        "label": "Sertifisert i 4 standarder"
+      }
+    ],
+    "servicesHeading": "Våre tjenester",
+    "servicesLead": "Litrakonsernet tilbyr transport innen termo, tank, gass, tørrbulk og miljø — samt tilhørende logistikk- og tilleggstjenester.",
+    "join": {
+      "heading": "Bli en del av vår suksess",
+      "body": "Har du det som trengs for å bli en del av Norges ledende transportfirma? Litra AS søker engasjerte, dyktige og lidenskapelige individer til å bli med i vårt team og fortsette vår tradisjon for suksess.",
+      "image": {
+        "src": "/assets/jobbe-her.jpg",
+        "alt": "Litra-sjåfør foran lastebil"
+      }
+    },
+    "cta": {
+      "heading": "Skal vi frakte for deg?",
+      "body": "Ta kontakt for en uforpliktende prat om behovet ditt — vi finner løsningen sammen."
+    }
+  },
+  "services": {
+    "heading": "Tjenester",
+    "lead": "Litrakonsernet tilbyr transport innen termo, tank, bulk, miljø, distribusjon og tipptransporter samt tilhørende logistikk- og andre tjenester. Som en integrert del av våre kunders drift og produksjon, skal vår kunnskap og kompetanse komme kundene til gode slik at vi sammen finner hensiktsmessige og effektive løsninger.",
+    "items": [
+      {
+        "key": "termo",
+        "title": "Termo",
+        "text": "Litra Termo er landets største aktør innen frakt av kjøttråvarer på landevei.",
+        "image": {
+          "src": "/assets/card-termo.jpg",
+          "alt": "Termotransport med Litra"
+        }
+      },
+      {
+        "key": "gass",
+        "title": "Gass",
+        "text": "Litra Gass har unik kompetanse innen transport av gass — vi frakter LPG, LNG, LBG, CNG og CBG.",
+        "image": {
+          "src": "/assets/card-gass.jpg",
+          "alt": "Gasstransport med Litra"
+        }
+      },
+      {
+        "key": "tank",
+        "title": "Tank",
+        "text": "Litrakonsernet er en av Norges største transportører innen frakt av flytende gods i tank.",
+        "image": {
+          "src": "/assets/card-tank.jpg",
+          "alt": "Tanktransport med Litra"
+        }
+      },
+      {
+        "key": "torrbulk",
+        "title": "Tørrbulk",
+        "text": "Våre kunder i dette segmentet er blant landets mest kjente og toneangivende innenfor sine respektive produktområder.",
+        "image": {
+          "src": "/assets/card-torrbulk.jpg",
+          "alt": "Tørrbulktransport med Litra"
+        }
+      },
+      {
+        "key": "logistikk",
+        "title": "Logistikk",
+        "text": "Ordre, planlegging og fakturering. Verksteder. Drift av anlegg og utstyr. Kontroll og revisjoner av propantanker. Terminaltjenester.",
+        "image": {
+          "src": "/assets/card-logistikk.jpg",
+          "alt": "Logistikktjenester fra Litra"
+        }
+      },
+      {
+        "key": "miljo",
+        "title": "Miljø / Gjenvinning",
+        "text": "Litra innehar spesialkompetansen og spesialutstyret som kreves ved miljø- og gjenvinningstransport.",
+        "image": {
+          "src": "/assets/card-miljo.png",
+          "alt": "Miljø- og gjenvinningstransport med Litra"
+        }
+      }
+    ]
+  },
+  "serviceDetail": {
+    "termo": {
+      "breadcrumb": "Termo",
+      "h1": "Termo",
+      "lead": "Litra Termo er landets største aktør innen frakt av kjøttråvarer på landevei. Vi transporterer alle slags næringsmidler: f.eks. frukt, grønnsaker, planter, nedkjølt, fryst eller tørrvarer.",
+      "body": [
+        "Transportene våre stiller særdeles høye krav til hygiene og renhold. Ytterligere krever de riktig og stabilt utstyr, og fullgode rutiner for temperaturkontroll. For temperaturkontroll har vi veletablerte varslingsmekanismer, digital loggføring og vedlikeholdsprogrammer for termoaggregatene.",
+        "Egne anlegg og avdelinger på Rudshøgda og i Malvik i Trøndelag gjør oss spesielt sterke og synlige i disse områdene, i tillegg til at vi trafikkerer mot Vestlandet og Nord-Norge.",
+        "Moderne biler og sjåfører med grundig opplæring og spesialkompetanse er vår garanti for at alle leveranser tilfredsstiller gjeldende lover og regler."
+      ],
+      "image": {
+        "src": "/assets/hero-litra-termo.jpg",
+        "alt": "Litra Termo-vogntog"
+      },
+      "subServices": []
+    },
+    "gass": {
+      "breadcrumb": "Gass",
+      "h1": "Gass",
+      "lead": "Litra Gass har unik kompetanse innen transport av gass — vi frakter LPG, LNG, LBG, CNG og CBG. Vi leverer til storindustri, ferger, skip, kystvakt og andre, og vi leverer til alle døgnets tider og på alle årets dager.",
+      "body": [
+        "Kravene til utstyret som benyttes er omfattende. Derfor er vi aktive og detaljorienterte i konstruksjonsprosessen og annet forarbeid, slik at materiellet tilfredsstiller våre og kundens krav. Følgelig kan vi tilby tidsriktig utstyr bygget med tanke på sikkerhet også i trafikk.",
+        "Grundig modulbasert opplæring gis alle våre gassbilsjåfører. Ved ansettelse inkluderes de også i en fadderordning, og i hele deres ansettelsestid pålegges definerte repetisjonskurs.",
+        "Vi har baser flere steder i hele Skandinavia."
+      ],
+      "image": {
+        "src": "/assets/card-gass.jpg",
+        "alt": "Litra gasstransport"
+      },
+      "subServices": [
+        {
+          "title": "Naturgass",
+          "text": "Som Norges største transportør av naturgass på landevei, leverer vi til industri, skip, ferger og fjernvarmeanlegg hver dag.",
+          "image": {
+            "src": "/assets/naturgass.jpg",
+            "alt": "Naturgasstransport"
+          }
+        },
+        {
+          "title": "Propantransport",
+          "text": "Våre erfarne sjåfører leverer trygg propantransport over hele regionen, og vi utfører også sertifiserte kontroller og revisjoner på propantanker.",
+          "image": {
+            "src": "/assets/propan.jpg",
+            "alt": "Propantransport"
+          }
+        }
+      ]
+    },
+    "tank": {
+      "breadcrumb": "Tank",
+      "h1": "Tank",
+      "lead": "Litrakonsernet er en av Norges største transportører innen frakt av flytende gods i tank. Vi frakter store mengder farlig gods i tank: drivstoff, olje, fyringsolje, kjemi og bitumen — og også melk og næringsmidler i tank.",
+      "body": [
+        "Kravene til utstyret som benyttes er omfattende. Derfor er vi aktive og detaljorienterte i konstruksjonsprosessen og annet forarbeid, slik at materiellet tilfredsstiller våre og kundens krav. Følgelig kan vi tilby tidsriktig utstyr bygget med tanke på sikkerhet også i trafikk.",
+        "Grundig modulbasert opplæring gis alle våre tankbilsjåfører. Ved ansettelse inkluderes de også i en fadderordning, og i hele deres ansettelsestid pålegges definerte repetisjonskurs."
+      ],
+      "image": {
+        "src": "/assets/card-tank.jpg",
+        "alt": "Litra tanktransport"
+      },
+      "subServices": [
+        {
+          "title": "Drivstoff bensinstasjoner",
+          "text": "Med over 50 års erfaring tilbyr vi pålitelig drivstofftransport til store og små aktører med dyktige sjåfører og teknisk kunnskap.",
+          "image": {
+            "src": "/assets/drivstoff.jpg",
+            "alt": "Drivstofftransport"
+          }
+        },
+        {
+          "title": "Diesel og fyringsoljer",
+          "text": "Litra leverer diesel, olje og fyringsolje til flere sektorer, og oppfyller strenge krav til utstyr og sjåførkompetanse.",
+          "image": {
+            "src": "/assets/diesel-fyringsolje.jpg",
+            "alt": "Diesel- og fyringsoljetransport"
+          }
+        },
+        {
+          "title": "Kjemitransport",
+          "text": "Vi tilbyr bulktransport av et bredt spekter av kjemikalier både på kort og lang sikt, i Norge, Sverige og resten av Europa.",
+          "image": {
+            "src": "/assets/kjemi.jpg",
+            "alt": "Kjemitransport"
+          }
+        },
+        {
+          "title": "Bitumen",
+          "text": "Spesialister på bitumentransport over hele landet, med omfattende infrastruktur og kunnskap om asfaltproduksjon.",
+          "image": {
+            "src": "/assets/bitumen.jpg",
+            "alt": "Bitumentransport"
+          }
+        }
+      ]
+    },
+    "torrbulk": {
+      "breadcrumb": "Tørr-bulk",
+      "h1": "Tørr-bulk",
+      "lead": "Våre kunder i dette segmentet er blant landets mest kjente og toneangivende innenfor sine respektive produktområder. Dette betyr at det stilles meget strenge krav til både standarden på vårt materiell og kompetansen til våre sjåfører. Vi tilbyr frakt av de fleste tørrstoffer, som f.eks. dyrefôr, matmel og korn.",
+      "body": [],
+      "image": {
+        "src": "/assets/card-torrbulk.jpg",
+        "alt": "Litra tørrbulktransport"
+      },
+      "subServices": [
+        {
+          "title": "Kraftfôr",
+          "text": "Transport av kraftfôr i bulk til landbruket.",
+          "image": {
+            "src": "/assets/kraftfor.jpg",
+            "alt": "Kraftfôrtransport"
+          }
+        },
+        {
+          "title": "Matmel",
+          "text": "Transport av matmel i bulk.",
+          "image": {
+            "src": "/assets/matmel.jpg",
+            "alt": "Matmeltransport"
+          }
+        }
+      ]
+    },
+    "logistikk": {
+      "breadcrumb": "Logistikk og tilleggstjenester",
+      "h1": "Logistikk og tilleggstjenester",
+      "lead": "Vi leverer pålitelig ordrehåndtering, spesialiserte verkstedtjenester, omfattende drift og vedlikehold av utstyr, sertifisert propantank-kontroll og skreddersydde terminaltjenester.",
+      "body": [],
+      "image": {
+        "src": "/assets/card-logistikk.jpg",
+        "alt": "Litra logistikktjenester"
+      },
+      "subServices": [
+        {
+          "title": "Ordre, planlegging og fakturering",
+          "text": "Effektiv ordrehåndtering, transportplanlegging og fakturering for våre kunder.",
+          "image": {
+            "src": "/assets/ordre-planlegging.jpg",
+            "alt": "Ordre og planlegging"
+          }
+        },
+        {
+          "title": "Verksteder",
+          "text": "Spesialiserte verkstedtjenester for tunge kjøretøy.",
+          "image": {
+            "src": "/assets/verksteder.jpg",
+            "alt": "Verksted"
+          }
+        },
+        {
+          "title": "Drift av anlegg og utstyr",
+          "text": "Omfattende drift og vedlikehold av anlegg og utstyr.",
+          "image": {
+            "src": "/assets/drift-utstyr.jpg",
+            "alt": "Drift av anlegg"
+          }
+        },
+        {
+          "title": "Kontroll og revisjoner av propantanker",
+          "text": "Sertifiserte kontroller og revisjoner av propantanker.",
+          "image": {
+            "src": "/assets/kontroll-propan.jpg",
+            "alt": "Propantankkontroll"
+          }
+        },
+        {
+          "title": "Terminaltjenester",
+          "text": "Skreddersydde terminaltjenester for effektiv varehåndtering.",
+          "image": {
+            "src": "/assets/terminaltjenester.jpg",
+            "alt": "Terminaltjenester"
+          }
+        }
+      ]
+    },
+    "miljo": {
+      "breadcrumb": "Miljø / Gjenvinning",
+      "h1": "Miljø / Gjenvinning",
+      "lead": "Litra innehar spesialkompetansen og spesialutstyret som kreves ved miljø- og gjenvinningstransport. Likeledes har vi lang erfaring med transport av ulike typer spesialavfall — bl.a. slam, matavfall og annet organisk avfall. Dette gjør oss i stand til å tilby gunstige løsninger som dekker de fleste behov.",
+      "body": [],
+      "image": {
+        "src": "/assets/card-miljo.png",
+        "alt": "Litra miljøtransport"
+      },
+      "subServices": [
+        {
+          "title": "Krokbiler",
+          "text": "Fleksibel containerhåndtering med krokbiler.",
+          "image": {
+            "src": "/assets/krokbiler.jpg",
+            "alt": "Krokbil"
+          }
+        },
+        {
+          "title": "Komprimatorbil",
+          "text": "Effektiv avfallshåndtering med komprimatorbiler.",
+          "image": {
+            "src": "/assets/komprimatorbil.jpg",
+            "alt": "Komprimatorbil"
+          }
+        },
+        {
+          "title": "Liftbil",
+          "text": "Håndtering av avfallscontainere med liftbil.",
+          "image": {
+            "src": "/assets/liftbil.jpg",
+            "alt": "Liftbil"
+          }
+        }
+      ]
+    }
+  },
+  "companies": {
+    "breadcrumb": "Våre selskap",
+    "h1": "Våre selskap",
+    "lead": "Litrakonsernet består av divisjonene Litra Energy Logistics AS og Litra Green Logistics AS, der styring og eierskap til de operative virksomhetene i konsernstrukturen ligger. Selskapene har hver for seg og sammen sterke merkenavn.",
+    "body": [
+      "Litra AS legger stor vekt på å kvalitetssikre all transport i samsvar med bransjekrav, miljøhensyn og kundens forventninger. Trygge og presise leveranser — både med hensyn til innhold, tidspunkt og sted — er derfor våre viktigste suksessfaktorer.",
+      "Litra er særdeles opptatt av å ta i bruk ny teknologi og alternative drivstoff, stadig opprette mer bærekraftige løsninger innenfor vår virksomhet og bistå eller legge til rette for at andre også skal oppnå akkurat dette."
+    ],
+    "isoHeading": "ISO-sertifisert konsern",
+    "isoLead": "Alle 100 % eide transportselskaper i Litrakonsernet er ISO-sertifisert gjennom vårt konsernsertifikat i følgende standarder:",
+    "isoItems": [
+      "NS-EN ISO 9001 — Kvalitet",
+      "NS-EN ISO 14001 — Miljø",
+      "NS-EN ISO 45001 — Arbeidsmiljø",
+      "NS-EN ISO 39001 — Trafikksikkerhet"
+    ],
+    "listHeading": "Selskapene i konsernet",
+    "list": [
+      {
+        "name": "Litra AS",
+        "note": "Morselskap — Rudshøgda"
+      },
+      {
+        "name": "Litra Energy Logistics AS",
+        "note": "Divisjon — energi"
+      },
+      {
+        "name": "Litra Green Logistics AS",
+        "note": "Divisjon — termo og bulk"
+      },
+      {
+        "name": "Litra Termo AS",
+        "note": "Termotransport"
+      },
+      {
+        "name": "Litra Gass AS",
+        "note": "Gasstransport"
+      },
+      {
+        "name": "Litra Bulk AS",
+        "note": "Bulktransport"
+      },
+      {
+        "name": "Litra Nor AS",
+        "note": "Transport"
+      },
+      {
+        "name": "Martinsen Transport AS",
+        "note": "Tanktransport"
+      },
+      {
+        "name": "Martinsen Transport AB",
+        "note": "Sverige"
+      },
+      {
+        "name": "Litra Gas AB",
+        "note": "Sverige"
+      },
+      {
+        "name": "Litra Danmark AS",
+        "note": "Danmark"
+      },
+      {
+        "name": "Litra Finland OY",
+        "note": "Finland"
+      },
+      {
+        "name": "Balder Bulk AS",
+        "note": "Bulktransport"
+      },
+      {
+        "name": "Pekas Eiendom AS",
+        "note": "Eiendom"
+      }
+    ]
+  },
+  "about": {
+    "breadcrumb": "Om oss",
+    "h1": "Om oss",
+    "lead": "Litra AS ble etablert i 1917 og er et av Norges største transportkonsern.",
+    "intro": [
+      "Våre virksomhetsområder er i hovedsak delt inn i transport av termogods, drivstoff, gass og ulike typer tørrbulk. Vi har høy kompetanse på transport av store volumer og skreddersydde løsninger.",
+      "I nært samarbeid med hver enkelt kunde finner vi frem til optimale løsninger tilpasset individuelle behov og krav. Med moderne og fleksible transporttjenester tilstreber vi å styrke våre kunders effektivitet og dermed lønnsomhet.",
+      "I hele konsernet legger vi stor vekt på å kvalitetssikre all transport i samsvar med bransjekrav, miljøhensyn og kundens forventninger. I tillegg fokuserer vi på trygge og presise leveranser — både med hensyn til innhold, tidspunkt og sted."
+    ],
+    "historyHeading": "En moderne transportør med lange tradisjoner",
+    "history": [
+      "Med en historie som går helt tilbake til 1917, er Litra i dag et av Norges eldste transportselskaper. Gjennom over 100 år i kontinuerlig utvikling har vi opparbeidet en erfaring få andre i vår bransje kan overgå.",
+      "Litra AS er en sammenslutning og videreføring av tradisjonsrike Gausdal Bilselskap AS og Lillehammer Ringsaker Bilruter AS, samt en rekke andre oppkjøpte og inn-fusjonerte transportører de senere år. Fra å tilby transporttjenester innenfor et begrenset geografisk område, utfører Litra i dag ulike transportoppdrag i hele Skandinavia.",
+      "Foruten en omfattende park av egne lastebiler, vogntog og semitrailere, har Litra faste samarbeidsavtaler med andre transportører. Dette gir oss stor total kapasitet, og vi har dermed muligheten til å utføre selv de største og mest krevende oppdragene."
+    ],
+    "historyImage": {
+      "src": "/assets/historikk-litra-biler.jpg",
+      "alt": "Litra-biler gjennom historien"
+    },
+    "visionHeading": "Visjon",
+    "visionStatement": "Vi skal være best på det vi gjør, og vi gjør vårt ytterste!",
+    "visionItems": [
+      "Litras virksomhet skal være preget av soliditet og langsiktighet i forhold til kunder, ansatte, leverandører, samarbeidspartnere og samfunn.",
+      "Litras aktiviteter skal gjennomføres på en sikker måte slik at menneskers liv og helse, det ytre miljø og materielle verdier ikke påføres skade.",
+      "Litras oppdrag skal utføres i henhold til gjeldende lover og forskrifter.",
+      "Litras markedsposisjon og lønnsomhet skal sikres gjennom jevn og riktig kvalitet i gjennomføring av levering av produkter og tjenester i henhold til kundens krav og forventninger.",
+      "Gjennom Litras aktiviteter skal det skapes trygghet og motivasjon hos alle ansatte."
+    ]
+  },
+  "careers": {
+    "breadcrumb": "Jobbe her",
+    "h1": "Jobbe her",
+    "heading": "Vil du jobbe i et av Norges største transportselskaper?",
+    "body": [
+      "Våre sjåfører er selskapets viktigste ressurs, og alle er profesjonelle og dyktige på sitt område. Det er derfor viktig for oss at du som ansatt føler trygghet og mestring til det beste for deg og selskapets kunder. Vi er stolte av å ha en kultur der vi følger opp hver enkelt — hver kilometer og hver dag.",
+      "Gjennom vår visjon og vårt verdigrunnlag, samt policyer og etiske retningslinjer, bestreber vi oss på å være best på det vi foretar oss, og å gjøre vårt ytterste for å tilfredsstille kundens krav og forventninger."
+    ],
+    "image": {
+      "src": "/assets/jobbe-her.jpg",
+      "alt": "Jobbe i Litra"
+    },
+    "ctaHeading": "Ledige stillinger",
+    "ctaBody": "Se våre ledige stillinger og søk i dag.",
+    "ctaNote": "Ledige stillinger lyses ut på litra.no."
+  },
+  "contact": {
+    "breadcrumb": "Kontakt",
+    "h1": "Kontakt oss",
+    "infoHeading": "Kontaktinfo",
+    "orgLabel": "Org nr",
+    "phoneLabel": "Sentralbord",
+    "visitLabel": "Besøksadresse",
+    "postLabel": "Postadresse",
+    "emailLabel": "E-post",
+    "invoiceLabel": "Faktura på e-post",
+    "personsHeading": "Konsernledelse og administrasjon",
+    "groups": [
+      {
+        "name": "Konsernledelse",
+        "people": [
+          {
+            "name": "Vegard Narmo",
+            "title": "Konsernsjef / Adm. direktør"
+          },
+          {
+            "name": "Anders Brenningen",
+            "title": "CFO"
+          },
+          {
+            "name": "John Reidar Grunnhov",
+            "title": "Markedsdirektør"
+          },
+          {
+            "name": "Morten Tønjumshagen",
+            "title": "Dir. bærekraft, beredskap og kvalitet"
+          },
+          {
+            "name": "Tormod Skarstad Sveen",
+            "title": "HR- og IT-direktør"
+          }
+        ]
+      },
+      {
+        "name": "Administrasjon",
+        "people": [
+          {
+            "name": "Stein Rune Sandvold",
+            "title": "HR-leder"
+          },
+          {
+            "name": "Ørjan Bråthen",
+            "title": "IT"
+          },
+          {
+            "name": "Henrik Kolsrud",
+            "title": "Teknisk sjef"
+          },
+          {
+            "name": "Beate Frebel",
+            "title": "Økonomicontroller"
+          },
+          {
+            "name": "Marit Vike Fauskerud",
+            "title": "Økonomicontroller"
+          },
+          {
+            "name": "Barbro Marie Hagberg",
+            "title": "Lønningsansvarlig"
+          },
+          {
+            "name": "Tove Helen Taaje",
+            "title": "Lønnings- og personalcontroller"
+          },
+          {
+            "name": "Odd Are Krum",
+            "title": "Lønnsmedarbeider"
+          }
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "breadcrumb": "Personvern",
+    "h1": "Personvern og cookies",
+    "lead": "Slik behandler Litra AS personopplysninger og bruker informasjonskapsler på dette nettstedet.",
+    "sections": [
+      {
+        "heading": "Informasjonskapsler",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Dette nettstedet bruker informasjonskapsler (cookies). Nødvendige kapsler kreves for at nettsiden skal fungere. Analysekapsler (Google Analytics) settes kun etter ditt samtykke, og samtykket styres med Google Consent Mode v2."
+          },
+          {
+            "type": "p",
+            "text": "Du kan når som helst endre samtykket ditt via «Informasjonskapsler» i bunnteksten."
+          }
+        ]
+      },
+      {
+        "heading": "Behandlingsansvarlig",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Litra AS (org.nr 911 943 441), Leinskogen 9B, 2360 Rudshøgda, er behandlingsansvarlig for personopplysninger som samles inn via dette nettstedet. Henvendelser om personvern kan rettes til post@litra.no."
+          }
+        ]
+      }
+    ]
+  }
+}

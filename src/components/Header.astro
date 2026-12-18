@@ -1,0 +1,131 @@
+---
+import { type Locale, NAV_ORDER, TJENESTER_CHILDREN, type RouteKey } from '../config/site';
+import { t, routePath } from '../i18n';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+interface Props {
+  locale: Locale;
+  activeKey: RouteKey;
+}
+const { locale, activeKey } = Astro.props;
+
+// nav label lookup by route key
+const navLabel: Record<RouteKey, string> = {
+  home: t(locale, 'nav.forside'),
+  tjenester: t(locale, 'nav.tjenester'),
+  tjenesterTermo: t(locale, 'serviceDetail.termo.breadcrumb'),
+  tjenesterGass: t(locale, 'serviceDetail.gass.breadcrumb'),
+  tjenesterTank: t(locale, 'serviceDetail.tank.breadcrumb'),
+  tjenesterTorrbulk: t(locale, 'serviceDetail.torrbulk.breadcrumb'),
+  tjenesterLogistikk: t(locale, 'serviceDetail.logistikk.breadcrumb'),
+  tjenesterMiljo: t(locale, 'serviceDetail.miljo.breadcrumb'),
+  vareSelskap: t(locale, 'nav.vareSelskap'),
+  omOss: t(locale, 'nav.omOss'),
+  jobbeHer: t(locale, 'nav.jobbeHer'),
+  kontakt: t(locale, 'nav.kontakt'),
+  personvern: t(locale, 'privacy.breadcrumb'),
+};
+
+const isActive = (k: RouteKey) => k === activeKey;
+const homePath = routePath('home', locale);
+const cta = t(locale, 'header.cta');
+const ariaPrimary = t(locale, 'nav.ariaPrimary');
+const ariaToggle = t(locale, 'nav.ariaMenuToggle');
+
+// Dropdown parents → their child route keys (first item = the parent landing page).
+const DROPDOWNS: Partial<Record<RouteKey, RouteKey[]>> = {
+  tjenester: ['tjenester', ...TJENESTER_CHILDREN],
+};
+const dropdownActive = (parent: RouteKey) => (DROPDOWNS[parent] ?? []).includes(activeKey);
+---
+<header class="lst-header sticky top-0 z-header flex items-center justify-between bg-white border-b border-line-light px-5 md:px-10 py-[11px]">
+  <a href={homePath} class="flex items-center" aria-label="Litra AS">
+    <img src="/assets/logo-litra.png" alt="Litra AS" width="164" height="42" class="h-[42px] w-auto block" />
+  </a>
+
+  <input type="checkbox" id="lst-navtoggle" class="lst-navtoggle sr-only" aria-hidden="true" />
+  <label for="lst-navtoggle" class="lst-burger" aria-label={ariaToggle}>
+    <span></span><span></span><span></span>
+  </label>
+
+  <nav class="lst-navmenu flex items-center gap-[30px]" aria-label={ariaPrimary}>
+    <div class="lst-navlinks flex gap-[26px] text-nav font-semibold uppercase tracking-label text-content-body">
+      {NAV_ORDER.map((k) => (
+        DROPDOWNS[k] ? (
+          <div class="lst-navdrop relative">
+            <a
+              href={routePath(k, locale)}
+              class={`inline-flex items-center gap-[5px] whitespace-nowrap ${dropdownActive(k) ? 'text-content-strong' : 'hover:text-content-strong'}`}
+              aria-current={isActive(k) ? 'page' : undefined}
+            >
+              {navLabel[k]}
+              <svg width="9" height="6" viewBox="0 0 10 7" fill="none" aria-hidden="true" class="block">
+                <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </a>
+            <div class={`lst-navdrop-menu absolute top-full pt-4 ${k === NAV_ORDER[NAV_ORDER.length - 1] ? 'right-[-12px]' : 'left-[-12px]'}`}>
+              <div class="bg-white border border-line-light rounded-md shadow-dropdown p-[7px] min-w-[238px] flex flex-col gap-[2px]">
+                {DROPDOWNS[k]!.map((c) => (
+                  <a
+                    href={routePath(c, locale)}
+                    class={`px-[13px] py-[10px] rounded-sm hover:bg-surface-light hover:text-content-strong ${isActive(c) ? 'text-content-strong' : 'text-content-body'}`}
+                    aria-current={isActive(c) ? 'page' : undefined}
+                  >{navLabel[c]}</a>
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : (
+          <a
+            href={routePath(k, locale)}
+            class={isActive(k) ? 'text-content-strong' : 'hover:text-content-strong'}
+            aria-current={isActive(k) ? 'page' : undefined}
+          >{navLabel[k]}</a>
+        )
+      ))}
+    </div>
+
+    <div class="lst-navright flex items-center gap-[14px]">
+      <LanguageSwitcher locale={locale} activeKey={activeKey} />
+      <a href={routePath('kontakt', locale)} class="bg-brand-red text-white font-bold text-eyebrow tracking-button uppercase px-[18px] py-[11px] rounded-xs cursor-pointer hover:bg-[#b8002a] transition-colors" style="text-shadow: 0 0 1px #000; color: #fff;">{cta}</a>
+    </div>
+  </nav>
+</header>
+
+<style>
+  /* CSS-only nav: desktop hover dropdown + mobile checkbox menu. */
+  .lst-navtoggle { position: fixed; top: 0; left: 0; width: 0; height: 0; opacity: 0; pointer-events: none; }
+  .lst-burger { display: none; }
+  .lst-navdrop-menu { display: none; }
+  .lst-navdrop:hover .lst-navdrop-menu,
+  .lst-navdrop:focus-within .lst-navdrop-menu { display: block; }
+
+  @media (max-width: 768px) {
+    .lst-burger {
+      display: flex; width: 44px; height: 44px; cursor: pointer;
+      align-items: center; justify-content: center; flex-direction: column; gap: 5px;
+    }
+    .lst-burger span { display: block; width: 22px; height: 2px; background: #16181c; border-radius: 2px; }
+
+    .lst-navmenu {
+      display: none !important; position: absolute; top: 100%; left: 0; right: 0;
+      background: #fff; border-bottom: 1px solid #e6eaee; box-shadow: 0 16px 30px rgba(13,14,17,.10);
+      flex-direction: column !important; align-items: stretch !important; gap: 0 !important;
+      padding: 4px 16px 14px !important;
+    }
+    .lst-navtoggle:checked ~ .lst-navmenu { display: flex !important; }
+
+    .lst-navlinks { flex-direction: column !important; align-items: stretch !important; gap: 0 !important; }
+    .lst-navlinks > a { padding: 14px 2px !important; border-bottom: 1px solid #eef1f4; color: #16181c; }
+
+    .lst-navright { justify-content: flex-start !important; gap: 18px !important; padding-top: 16px !important; }
+
+    .lst-navdrop { position: static !important; }
+    .lst-navdrop > a { display: flex !important; align-items: center !important; padding: 14px 2px !important; border-bottom: 1px solid #eef1f4; }
+    .lst-navdrop > a svg { margin-left: auto; }
+    .lst-navdrop-menu { position: static !important; display: block !important; padding-top: 0 !important; }
+    .lst-navdrop-menu > div { box-shadow: none !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; padding: 0 0 0 14px !important; min-width: 0 !important; gap: 0 !important; }
+    .lst-navdrop-menu > div > a:first-child { display: none !important; }
+    .lst-navdrop-menu > div > a { padding: 12px 2px !important; }
+  }
+</style>

@@ -1,0 +1,17 @@
+---
+// Inlines a transport service icon from src/icons/*.svg.
+// Icons use fill="currentColor", so the rendered color follows the `text-*`
+// class on the wrapper. Size is controlled via width/height utility classes.
+interface Props { name: string; class?: string; }
+const { name, class: cls = '' } = Astro.props;
+
+const icons = import.meta.glob('../icons/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const raw = icons[`../icons/${name}.svg`] ?? '';
+
+// Strip the XML prolog and any fixed width/height so utility classes win.
+let svg = raw.replace(/<\?xml[^>]*\?>/, '').trim();
+svg = svg.replace(/(<svg\b[^>]*?)\swidth="[^"]*"/, '$1').replace(/(<svg\b[^>]*?)\sheight="[^"]*"/, '$1');
+// Add aria-hidden + class to the root <svg>.
+svg = svg.replace(/<svg\b/, `<svg aria-hidden="true" class="${cls}"`);
+---
+<Fragment set:html={svg} />

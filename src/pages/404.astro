@@ -1,0 +1,35 @@
+---
+import '../styles/fonts.css';
+import '../styles/global.css';
+import '../styles/tokens.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CookieConsent from '../components/CookieConsent.astro';
+
+const locale = 'nb';
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, follow" />
+    <title>404 – Siden finnes ikke | Litra AS</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <Header locale={locale} activeKey="home" />
+    <main id="main">
+      <section class="relative flex items-center justify-center min-h-[60vh] bg-ink-850 px-5 text-center">
+        <div>
+          <div class="font-extrabold text-white uppercase" style="font-size: clamp(72px, 16vw, 168px); line-height: 1; text-shadow: 0 2px 18px rgba(0,0,0,.45);">404</div>
+          <p class="font-extrabold text-white uppercase m-0" style="font-size: clamp(22px, 5vw, 44px); line-height: 1.15; text-shadow: 0 2px 14px rgba(0,0,0,.45);">Siden finnes ikke</p>
+          <a href="/" class="inline-flex items-center mt-8 bg-brand-red text-white font-bold text-[14px] tracking-button uppercase px-7 py-4 rounded-xs hover:bg-[#b8002a] transition-colors" style="text-shadow: 0 0 1px #000; color: #fff;">Til forsiden</a>
+        </div>
+      </section>
+    </main>
+    <Footer locale={locale} />
+    <CookieConsent locale={locale} />
+  </body>
+</html>

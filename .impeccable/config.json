@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-11-20T12:27:03.064Z",
+        "reason": "Established brand font of leivsand.no from the approved design prototype; site is live and in maintenance phase"
+      }
+    ]
+  }
+}

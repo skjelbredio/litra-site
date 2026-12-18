@@ -1,0 +1,69 @@
+---
+import { SITE, abs, type Locale } from '../config/site';
+import { OG_LOCALE } from '../i18n';
+import type { RouteKey } from '../config/site';
+import { alternates } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  routeKey: RouteKey;
+  title: string;        // full <title> text
+  description: string;  // meta description
+  ogImage?: string;     // absolute or root-relative; defaults to og-default.jpg
+  jsonLd?: object[];    // structured data nodes
+}
+
+const { locale, routeKey, title, description, ogImage, jsonLd = [] } = Astro.props;
+
+const alt = alternates(routeKey);
+const canonicalPath = locale === 'nb' ? alt.nb : alt.en;
+const canonical = abs(canonicalPath);
+
+const ogImg = ogImage
+  ? (ogImage.startsWith('http') ? ogImage : abs(ogImage))
+  : abs('/assets/og-default.jpg');
+
+const ogLocale = OG_LOCALE[locale];
+const ogLocaleAlt = OG_LOCALE[locale === 'nb' ? 'en' : 'nb'];
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="generator" content={Astro.generator} />
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+
+{/* hreflang — same 3-tag block on BOTH members of a pair (reciprocity) */}
+<link rel="alternate" hreflang="nb" href={abs(alt.nb)} />
+<link rel="alternate" hreflang="en" href={abs(alt.en)} />
+<link rel="alternate" hreflang="x-default" href={abs(alt.xDefault)} />
+
+{/* Open Graph */}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Litra AS" />
+<meta property="og:locale" content={ogLocale} />
+<meta property="og:locale:alternate" content={ogLocaleAlt} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImg} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+
+{/* Twitter */}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImg} />
+
+{/* Favicons */}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#27468F" />
+
+{/* Structured data */}
+{jsonLd.map((node) => (
+  <script type="application/ld+json" set:html={JSON.stringify(node)} />
+))}

@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceDetailBody from '../../components/pages/ServiceDetailBody.astro';
+import { seo } from '../../i18n/seo';
+import { serviceLd } from '../../i18n/schema';
+
+const locale = 'nb';
+const meta = seo('tjenesterGass', locale);
+const jsonLd = [serviceLd(locale, 'Gasstransport', meta.title, 'tjenesterGass')];
+---
+<BaseLayout locale={locale} routeKey="tjenesterGass" title={meta.title} description={meta.description} ogImage={meta.ogImage} jsonLd={jsonLd}>
+  <ServiceDetailBody locale={locale} routeKey="tjenesterGass" contentKey="gass" />
+</BaseLayout>

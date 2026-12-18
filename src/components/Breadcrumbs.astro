@@ -1,0 +1,52 @@
+---
+import { type Locale, type RouteKey, TJENESTER_CHILDREN } from '../config/site';
+import { t, routePath } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  routeKey: RouteKey;
+  title: string;        // H1 text
+  crumbLabel: string;   // current page label in breadcrumb
+}
+const { locale, routeKey, title, crumbLabel } = Astro.props;
+
+const homeLabel = t(locale, 'nav.forside');
+const homeHref = routePath('home', locale);
+
+// Tjenester children show: Forside / Tjenester / <page>
+const isTjenesterChild = TJENESTER_CHILDREN.includes(routeKey);
+const tjenesterLabel = t(locale, 'nav.tjenester');
+const tjenesterHref = routePath('tjenester', locale);
+
+// BreadcrumbList JSON-LD
+const { abs } = await import('../config/site');
+const items = [{ name: homeLabel, url: abs(homeHref) }];
+if (isTjenesterChild) items.push({ name: tjenesterLabel, url: abs(tjenesterHref) });
+items.push({ name: crumbLabel, url: abs(routePath(routeKey, locale)) });
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((it, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: it.name,
+    item: it.url,
+  })),
+};
+---
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+
+<section class="bg-ink-850 px-5 md:px-section-x pt-9 pb-11">
+  <nav class="font-semibold text-eyebrow tracking-label uppercase text-content-on-dark-muted mb-5" aria-label="Breadcrumb">
+    <a href={homeHref} class="hover:text-white">{homeLabel}</a>
+    {isTjenesterChild && (
+      <>
+        <span class="mx-[7px] text-line-breadcrumb">/</span>
+        <a href={tjenesterHref} class="hover:text-white">{tjenesterLabel}</a>
+      </>
+    )}
+    <span class="mx-[7px] text-line-breadcrumb">/</span>
+    <span class="text-content-on-dark" aria-current="page">{crumbLabel}</span>
+  </nav>
+  <h1 class="font-extrabold text-[30px] md:text-h1 leading-[1.05] tracking-[0.01em] uppercase m-0 text-white">{title}</h1>
+</section>

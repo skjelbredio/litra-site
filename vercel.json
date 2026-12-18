@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "buildCommand": "astro build",
+  "outputDirectory": "dist",
+  "installCommand": "pnpm install --no-frozen-lockfile",
+  "redirects": [
+    { "source": "/prisforesporsel", "destination": "/?quote=1", "permanent": false },
+    { "source": "/prisforesporsel/", "destination": "/?quote=1", "permanent": false },
+    { "source": "/en/prisforesporsel", "destination": "/en/?quote=1", "permanent": false },
+    { "source": "/en/prisforesporsel/", "destination": "/en/?quote=1", "permanent": false }
+  ]
+}

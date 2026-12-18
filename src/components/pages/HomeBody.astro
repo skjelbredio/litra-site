@@ -1,0 +1,88 @@
+---
+import { type Locale, TJENESTER_CHILDREN, type RouteKey } from '../../config/site';
+import { t, routePath } from '../../i18n';
+import StatBand from '../StatBand.astro';
+import CtaSection from '../CtaSection.astro';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+
+const hero = t(locale, 'home.hero');
+const stats = t(locale, 'home.stats');
+const servicesHeading = t(locale, 'home.servicesHeading');
+const servicesLead = t(locale, 'home.servicesLead');
+const items = t(locale, 'services.items');
+const join = t(locale, 'home.join');
+const cta = t(locale, 'home.cta');
+
+const btn = {
+  contactUs: t(locale, 'buttons.contactUs'),
+  ourServices: t(locale, 'buttons.ourServices'),
+  readMore: t(locale, 'buttons.readMore'),
+};
+const tjenesterHref = routePath('tjenester', locale);
+const jobbeHerHref = routePath('jobbeHer', locale);
+const kontaktHref = routePath('kontakt', locale);
+
+// map service item key → route key
+const ROUTE_BY_KEY: Record<string, RouteKey> = {
+  termo: 'tjenesterTermo', gass: 'tjenesterGass', tank: 'tjenesterTank',
+  torrbulk: 'tjenesterTorrbulk', logistikk: 'tjenesterLogistikk', miljo: 'tjenesterMiljo',
+};
+---
+{/* Hero */}
+<section class="relative h-[420px] md:h-hero flex items-end overflow-hidden bg-ink-800">
+  <img src={hero.image.src} alt={hero.image.alt} width="1600" height="560"
+       class="absolute inset-0 w-full h-full object-cover" fetchpriority="high" />
+  <div class="absolute inset-0 bg-ink-900/45 pointer-events-none"></div>
+  <div class="relative px-5 md:px-section-x pb-12 md:pb-16 max-w-container">
+    <h1 class="inline-block font-bold text-[20px] leading-none tracking-[2px] uppercase text-white mb-[22px]">{hero.kicker}</h1>
+    <div class="font-extrabold text-[30px] md:text-display leading-[1.2] tracking-display uppercase mb-[26px] text-white md:whitespace-nowrap">
+      {hero.headlineLine1}{' '}<br class="hidden md:inline" />{hero.headlineLine2}
+    </div>
+    <p class="text-body-lg leading-[1.6] text-white/90 max-w-[62ch] mb-[26px] m-0">{hero.lead}</p>
+    <div class="flex flex-wrap gap-[14px]">
+      <a href={kontaktHref} class="inline-flex items-center bg-brand-red text-white font-bold text-[14px] tracking-button uppercase px-7 py-4 rounded-xs cursor-pointer hover:bg-[#b8002a] transition-colors" style="text-shadow: 0 0 1px #000; color: #fff;">{btn.contactUs}</a>
+      <a href={tjenesterHref} class="inline-flex items-center border-control border-white/55 text-white font-bold text-[14px] tracking-button uppercase px-7 py-[14px] rounded-xs hover:bg-white/10 transition-colors">{btn.ourServices}</a>
+    </div>
+  </div>
+</section>
+
+<StatBand stats={stats} />
+
+{/* Services grid */}
+<section class="bg-white px-5 md:px-section-x py-11 md:py-section-y">
+  <h2 class="font-extrabold text-[27px] md:text-h2 leading-none uppercase m-0 mb-4 text-content-strong">{servicesHeading}</h2>
+  <p class="text-body leading-[1.7] text-content-body max-w-[72ch] mt-0 mb-9">{servicesLead}</p>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[18px]">
+    {items.map((it: any) => (
+      <a href={routePath(ROUTE_BY_KEY[it.key], locale)} class="group bg-white border border-line-light rounded-lg overflow-hidden flex flex-col hover:border-brand transition-colors">
+        <div class="relative overflow-hidden aspect-[2/1]">
+          <img src={it.image.src} alt={it.image.alt} width="450" height="225" loading="lazy"
+               class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" />
+        </div>
+        <div class="p-[22px_22px_24px] flex flex-col gap-2">
+          <h3 class="font-extrabold text-h6 leading-[1.15] uppercase m-0 text-content-strong group-hover:text-brand transition-colors">{it.title}</h3>
+          <p class="text-body-sm leading-[1.65] text-content-body m-0">{it.text}</p>
+          <span class="mt-2 inline-flex items-center gap-[7px] font-bold text-eyebrow tracking-button uppercase text-brand">
+            {btn.readMore}
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>
+
+{/* Join / careers split */}
+<section class="grid grid-cols-1 md:grid-cols-2">
+  <div class="px-5 md:px-section-x py-11 md:py-section-y bg-ink-850 flex flex-col justify-center order-1">
+    <h2 class="font-extrabold text-[27px] md:text-h2-lg leading-[1.02] uppercase m-0 mb-[22px] text-white">{join.heading}</h2>
+    <p class="text-body text-content-on-dark-body max-w-prose mb-7">{join.body}</p>
+    <a href={jobbeHerHref} class="self-start inline-flex items-center gap-2 font-bold text-nav tracking-label uppercase text-white border-b-2 border-brand-red pb-[6px] hover:text-brand-tint transition-colors">{t(locale, 'buttons.openPositions')}</a>
+  </div>
+  <img src={join.image.src} alt={join.image.alt} width="800" height="600" loading="lazy"
+       class="block w-full h-full min-h-[340px] object-cover bg-ink-700 order-2" />
+</section>
+
+<CtaSection locale={locale} heading={cta.heading} body={cta.body} />

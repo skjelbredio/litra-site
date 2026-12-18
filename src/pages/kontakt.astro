@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import KontaktBody from '../components/pages/KontaktBody.astro';
+import { seo } from '../i18n/seo';
+import { pageLd } from '../i18n/schema';
+
+const locale = 'nb';
+const meta = seo('kontakt', locale);
+const jsonLd = [pageLd(locale, 'ContactPage', meta.title, 'kontakt')];
+---
+<BaseLayout locale={locale} routeKey="kontakt" title={meta.title} description={meta.description} ogImage={meta.ogImage} jsonLd={jsonLd}>
+  <KontaktBody locale={locale} />
+</BaseLayout>

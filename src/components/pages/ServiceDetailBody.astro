@@ -1,0 +1,49 @@
+---
+import { type Locale, type RouteKey } from '../../config/site';
+import { t } from '../../i18n';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import CtaSection from '../CtaSection.astro';
+
+interface Props { locale: Locale; routeKey: RouteKey; contentKey: string; }
+const { locale, routeKey, contentKey } = Astro.props;
+
+const c = t(locale, `serviceDetail.${contentKey}`);
+const cta = t(locale, 'home.cta');
+const subs = c.subServices ?? [];
+const subColsClass = subs.length % 3 === 0 ? 'sm:grid-cols-3' : 'sm:grid-cols-2';
+---
+<Breadcrumbs locale={locale} routeKey={routeKey} title={c.h1} crumbLabel={c.breadcrumb} />
+
+{/* Intro split */}
+<section class="grid grid-cols-1 md:grid-cols-2 bg-white">
+  <div class="px-5 md:px-section-x py-11 md:py-section-y flex flex-col justify-center order-1">
+    <p class="text-body-lg leading-[1.7] text-content-body-strong m-0">{c.lead}</p>
+    {(c.body ?? []).map((p: string) => (
+      <p class="text-body leading-[1.7] text-content-body mt-4 mb-0">{p}</p>
+    ))}
+  </div>
+  <img src={c.image.src} alt={c.image.alt} width="800" height="500" loading="lazy"
+       class="block w-full h-full min-h-[300px] object-cover bg-ink-700 order-2" />
+</section>
+
+{/* Sub-services */}
+{subs.length > 0 && (
+  <section class="bg-surface-light px-5 md:px-section-x py-11 md:py-section-y border-t border-line-light">
+    <div class={`grid grid-cols-1 ${subColsClass} gap-[18px]`}>
+      {subs.map((s: any) => (
+        <div class="bg-white border border-line-light rounded-lg overflow-hidden flex flex-col">
+          <div class="relative overflow-hidden aspect-[2/1]">
+            <img src={s.image.src} alt={s.image.alt} width="450" height="225" loading="lazy"
+                 class="absolute inset-0 w-full h-full object-cover" />
+          </div>
+          <div class="p-[22px_22px_24px] flex flex-col gap-2">
+            <h2 class="font-extrabold text-h6 leading-[1.15] uppercase m-0 text-content-strong">{s.title}</h2>
+            <p class="text-body-sm leading-[1.65] text-content-body m-0">{s.text}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+)}
+
+<CtaSection locale={locale} heading={cta.heading} body={cta.body} />

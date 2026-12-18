@@ -1,0 +1,37 @@
+---
+import { type Locale, type RouteKey } from '../config/site';
+import { routePath } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  activeKey: RouteKey;
+}
+const { locale, activeKey } = Astro.props;
+
+// Link each language label to the SAME page in that locale.
+const nbHref = routePath(activeKey, 'nb');
+const enHref = routePath(activeKey, 'en');
+const ariaLabel = locale === 'nb' ? 'Bytt språk' : 'Change language';
+const nbLabel = locale === 'nb' ? 'Norsk' : 'Norwegian';
+const enLabel = locale === 'nb' ? 'Engelsk' : 'English';
+---
+<div class="lst-langswitch flex items-center gap-[10px]" role="group" aria-label={ariaLabel}>
+  <a
+    href={nbHref}
+    hreflang="nb"
+    lang="nb"
+    title={nbLabel}
+    aria-label={nbLabel}
+    class={`lst-flag block leading-none transition-opacity ${locale === 'nb' ? 'opacity-100' : 'opacity-75 hover:opacity-100'}`}
+    aria-current={locale === 'nb' ? 'true' : undefined}
+  ><img src="/assets/flag-no.svg" alt={nbLabel} width="24" height="16" class="block w-[24px] h-[16px] object-cover rounded-[2px]" /></a>
+  <a
+    href={enHref}
+    hreflang="en"
+    lang="en"
+    title={enLabel}
+    aria-label={enLabel}
+    class={`lst-flag block leading-none transition-opacity ${locale === 'en' ? 'opacity-100' : 'opacity-75 hover:opacity-100'}`}
+    aria-current={locale === 'en' ? 'true' : undefined}
+  ><img src="/assets/flag-gb.svg" alt={enLabel} width="24" height="16" class="block w-[24px] h-[16px] object-cover rounded-[2px]" /></a>
+</div>

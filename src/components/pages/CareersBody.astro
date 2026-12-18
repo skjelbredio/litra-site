@@ -1,0 +1,31 @@
+---
+import { type Locale } from '../../config/site';
+import { t, routePath } from '../../i18n';
+import Breadcrumbs from '../Breadcrumbs.astro';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+
+const c = t(locale, 'careers');
+const kontaktHref = routePath('kontakt', locale);
+const contactLabel = t(locale, 'buttons.contactUs');
+---
+<Breadcrumbs locale={locale} routeKey="jobbeHer" title={c.h1} crumbLabel={c.breadcrumb} />
+
+<section class="grid grid-cols-1 md:grid-cols-2 bg-white">
+  <div class="px-5 md:px-section-x py-11 md:py-section-y flex flex-col justify-center order-1">
+    <h2 class="font-extrabold text-[24px] md:text-h3 leading-[1.1] uppercase m-0 mb-5 text-content-strong">{c.heading}</h2>
+    {c.body.map((p: string) => (
+      <p class="text-body leading-[1.7] text-content-body mt-0 mb-4">{p}</p>
+    ))}
+  </div>
+  <img src={c.image.src} alt={c.image.alt} width="1256" height="837" loading="lazy"
+       class="block w-full h-full min-h-[320px] object-cover bg-ink-700 order-2" />
+</section>
+
+<section class="bg-ink-850 text-center px-5 md:px-section-x py-12 md:py-cta-y">
+  <h2 class="font-extrabold text-[27px] md:text-[40px] leading-[1.04] uppercase m-0 mb-4 text-white">{c.ctaHeading}</h2>
+  <p class="text-body text-content-on-dark-body max-w-[48ch] mx-auto mb-[12px]">{c.ctaBody}</p>
+  <p class="text-body-sm text-content-on-dark-muted max-w-[48ch] mx-auto mb-[30px]">{c.ctaNote}</p>
+  <a href={kontaktHref} class="inline-flex items-center bg-brand-red text-white font-bold text-[14px] tracking-button uppercase px-8 py-[17px] rounded-xs hover:bg-[#b8002a] transition-colors" style="text-shadow: 0 0 1px #000; color: #fff;">{contactLabel}</a>
+</section>

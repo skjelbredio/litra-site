@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeBody from '../components/pages/HomeBody.astro';
+import { seo } from '../i18n/seo';
+import { organizationLd, webSiteLd } from '../i18n/schema';
+
+const locale = 'nb';
+const meta = seo('home', locale);
+const jsonLd = [webSiteLd(locale), organizationLd(locale)];
+---
+<BaseLayout locale={locale} routeKey="home" title={meta.title} description={meta.description} ogImage={meta.ogImage} jsonLd={jsonLd}>
+  <HomeBody locale={locale} />
+</BaseLayout>

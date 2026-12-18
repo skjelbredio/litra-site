@@ -1,0 +1,621 @@
+{
+  "$meta": {
+    "note": "English copy. Keys map 1:1 with nb.json. Content from litra.no (Nov 2026); EN translations drafted by agent — proofread needed."
+  },
+  "site": {
+    "name": "Litra AS",
+    "shortName": "Litra",
+    "orgNumber": "911 943 441",
+    "tagline": "Unstoppable since 1917. One of Norway's oldest and largest transport groups.",
+    "copyright": "© Litra AS. All rights reserved."
+  },
+  "offices": {
+    "main": {
+      "label": "Head office",
+      "address": "Leinskogen 9B, 2360 Rudshøgda, Norway",
+      "postAddress": "P.O. Box 58, 2361 Rudshøgda, Norway",
+      "phoneDisplay": "+47 61 26 66 00",
+      "phoneHref": "tel:+4761266600",
+      "email": "post@litra.no"
+    }
+  },
+  "nav": {
+    "forside": "Home",
+    "tjenester": "Services",
+    "vareSelskap": "Our companies",
+    "omOss": "About us",
+    "jobbeHer": "Careers",
+    "kontakt": "Contact us",
+    "ariaPrimary": "Main menu",
+    "ariaMenuToggle": "Open menu"
+  },
+  "header": {
+    "cta": "Contact us"
+  },
+  "buttons": {
+    "contactUs": "Contact us",
+    "ourServices": "Our services",
+    "allServices": "All services",
+    "moreAboutUs": "More about us",
+    "openPositions": "Open positions",
+    "readMore": "Read more"
+  },
+  "footer": {
+    "tagline": "Litra AS — a leader in transport services in Norway and Scandinavia since 1917.",
+    "org": "Org. no. NO 911 943 441",
+    "companiesHeading": "Our companies",
+    "servicesHeading": "Services",
+    "contactHeading": "Contact",
+    "invoiceEmailLabel": "Invoices by email",
+    "links": {
+      "cookieSettings": "Cookie settings",
+      "privacy": "Privacy & cookies"
+    }
+  },
+  "cookieConsent": {
+    "banner": {
+      "title": "We use cookies",
+      "body": "We use cookies to analyse traffic and improve the site. Analytics only runs with your consent.",
+      "policyLink": "Read the privacy & cookie policy",
+      "acceptAll": "Accept all",
+      "rejectAll": "Reject all",
+      "customize": "Customise"
+    },
+    "customize": {
+      "necessary": {
+        "title": "Necessary",
+        "state": "Always on",
+        "body": "Required for the site to work. Cannot be disabled."
+      },
+      "analytics": {
+        "title": "Analytics",
+        "body": "Helps us understand how the site is used (Google Analytics)."
+      },
+      "save": "Save choices",
+      "acceptAll": "Accept all",
+      "rejectAll": "Reject all"
+    }
+  },
+  "home": {
+    "hero": {
+      "kicker": "Litra AS — since 1917",
+      "headlineLine1": "Unstoppable",
+      "headlineLine2": "with Litra",
+      "lead": "Discover the power of our tradition and innovation. Litra AS, one of Norway's oldest and most respected transport companies, spans over 100 years of experience and has grown into a leading player in Scandinavia.",
+      "image": {
+        "src": "/assets/hero-litra-termo.jpg",
+        "alt": "Litra Termo truck on a Norwegian road"
+      }
+    },
+    "stats": [
+      {
+        "value": "1917",
+        "label": "Founded"
+      },
+      {
+        "value": "770+",
+        "label": "Employees in the Nordics"
+      },
+      {
+        "value": "4",
+        "label": "Countries: NO, SE, DK, FI"
+      },
+      {
+        "value": "ISO",
+        "label": "Certified to 4 standards"
+      }
+    ],
+    "servicesHeading": "Our services",
+    "servicesLead": "The Litra group offers transport within thermo, tank, gas, dry bulk and environmental services — plus related logistics and additional services.",
+    "join": {
+      "heading": "Become part of our success",
+      "body": "Do you have what it takes to join Norway's leading transport company? Litra AS is looking for committed, skilled and passionate people to join our team and continue our tradition of success.",
+      "image": {
+        "src": "/assets/jobbe-her.jpg",
+        "alt": "Litra driver in front of a truck"
+      }
+    },
+    "cta": {
+      "heading": "Can we carry for you?",
+      "body": "Get in touch for a no-obligation chat about your needs — we'll find the solution together."
+    }
+  },
+  "services": {
+    "heading": "Services",
+    "lead": "The Litra group offers transport within thermo, tank, bulk, environmental, distribution and tipper services, plus related logistics and other services. As an integrated part of our customers' operations and production, our knowledge and expertise benefit our customers so that together we find practical and efficient solutions.",
+    "items": [
+      {
+        "key": "termo",
+        "title": "Thermo",
+        "text": "Litra Termo is Norway's largest carrier of raw meat products by road.",
+        "image": {
+          "src": "/assets/card-termo.jpg",
+          "alt": "Thermo transport with Litra"
+        }
+      },
+      {
+        "key": "gass",
+        "title": "Gas",
+        "text": "Litra Gass has unique expertise in gas transport — we carry LPG, LNG, LBG, CNG and CBG.",
+        "image": {
+          "src": "/assets/card-gass.jpg",
+          "alt": "Gas transport with Litra"
+        }
+      },
+      {
+        "key": "tank",
+        "title": "Tank",
+        "text": "The Litra group is one of Norway's largest carriers of liquid goods in tank.",
+        "image": {
+          "src": "/assets/card-tank.jpg",
+          "alt": "Tank transport with Litra"
+        }
+      },
+      {
+        "key": "torrbulk",
+        "title": "Dry bulk",
+        "text": "Our customers in this segment are among the country's best-known and leading players in their respective product areas.",
+        "image": {
+          "src": "/assets/card-torrbulk.jpg",
+          "alt": "Dry bulk transport with Litra"
+        }
+      },
+      {
+        "key": "logistikk",
+        "title": "Logistics",
+        "text": "Orders, planning and invoicing. Workshops. Operation of facilities and equipment. Inspection and audits of propane tanks. Terminal services.",
+        "image": {
+          "src": "/assets/card-logistikk.jpg",
+          "alt": "Logistics services from Litra"
+        }
+      },
+      {
+        "key": "miljo",
+        "title": "Environment / Recycling",
+        "text": "Litra has the specialist expertise and equipment required for environmental and recycling transport.",
+        "image": {
+          "src": "/assets/card-miljo.png",
+          "alt": "Environmental and recycling transport with Litra"
+        }
+      }
+    ]
+  },
+  "serviceDetail": {
+    "termo": {
+      "breadcrumb": "Thermo",
+      "h1": "Thermo",
+      "lead": "Litra Termo is Norway's largest carrier of raw meat products by road. We transport all kinds of foodstuffs: fruit, vegetables, plants, chilled, frozen or dry goods.",
+      "body": [
+        "Our transports demand exceptionally high standards of hygiene and cleanliness. They also require the right, stable equipment and robust temperature-control routines. For temperature control we have well-established alert mechanisms, digital logging and maintenance programmes for the refrigeration units.",
+        "Our own facilities and branches at Rudshøgda and in Malvik in Trøndelag make us particularly strong and visible in these areas, and we also operate routes to Western and Northern Norway.",
+        "Modern vehicles and thoroughly trained, specialist drivers are our guarantee that every delivery complies with current laws and regulations."
+      ],
+      "image": {
+        "src": "/assets/hero-litra-termo.jpg",
+        "alt": "Litra Termo truck"
+      },
+      "subServices": []
+    },
+    "gass": {
+      "breadcrumb": "Gas",
+      "h1": "Gas",
+      "lead": "Litra Gass has unique expertise in gas transport — we carry LPG, LNG, LBG, CNG and CBG. We deliver to heavy industry, ferries, ships, the coast guard and others, at all hours and every day of the year.",
+      "body": [
+        "The requirements for the equipment used are extensive. We are therefore active and detail-oriented in the design process and other preparatory work, so the equipment meets both our own and our customers' requirements. As a result we can offer modern equipment built with safety in mind — on the road too.",
+        "All our gas-truck drivers receive thorough module-based training. New hires join a mentoring scheme, and defined refresher courses are mandatory throughout their employment.",
+        "We have bases in several locations across Scandinavia."
+      ],
+      "image": {
+        "src": "/assets/card-gass.jpg",
+        "alt": "Litra gas transport"
+      },
+      "subServices": [
+        {
+          "title": "Natural gas",
+          "text": "As Norway's largest road carrier of natural gas, we deliver to industry, ships, ferries and district-heating plants every day.",
+          "image": {
+            "src": "/assets/naturgass.jpg",
+            "alt": "Natural gas transport"
+          }
+        },
+        {
+          "title": "Propane transport",
+          "text": "Our experienced drivers deliver safe propane transport across the region, and we also perform certified inspections and audits of propane tanks.",
+          "image": {
+            "src": "/assets/propan.jpg",
+            "alt": "Propane transport"
+          }
+        }
+      ]
+    },
+    "tank": {
+      "breadcrumb": "Tank",
+      "h1": "Tank",
+      "lead": "The Litra group is one of Norway's largest carriers of liquid goods in tank. We carry large volumes of dangerous goods in tank: fuel, oil, heating oil, chemicals and bitumen — as well as milk and foodstuffs in tank.",
+      "body": [
+        "The requirements for the equipment used are extensive. We are therefore active and detail-oriented in the design process and other preparatory work, so the equipment meets both our own and our customers' requirements. As a result we can offer modern equipment built with safety in mind — on the road too.",
+        "All our tanker drivers receive thorough module-based training. New hires join a mentoring scheme, and defined refresher courses are mandatory throughout their employment."
+      ],
+      "image": {
+        "src": "/assets/card-tank.jpg",
+        "alt": "Litra tank transport"
+      },
+      "subServices": [
+        {
+          "title": "Fuel for petrol stations",
+          "text": "With over 50 years of experience, we offer reliable fuel transport to operators large and small, with skilled drivers and technical knowledge.",
+          "image": {
+            "src": "/assets/drivstoff.jpg",
+            "alt": "Fuel transport"
+          }
+        },
+        {
+          "title": "Diesel and heating oils",
+          "text": "Litra delivers diesel, oil and heating oil to several sectors, meeting strict requirements for equipment and driver competence.",
+          "image": {
+            "src": "/assets/diesel-fyringsolje.jpg",
+            "alt": "Diesel and heating oil transport"
+          }
+        },
+        {
+          "title": "Chemical transport",
+          "text": "We offer bulk transport of a wide range of chemicals on both short- and long-term contracts, in Norway, Sweden and the rest of Europe.",
+          "image": {
+            "src": "/assets/kjemi.jpg",
+            "alt": "Chemical transport"
+          }
+        },
+        {
+          "title": "Bitumen",
+          "text": "Specialists in bitumen transport nationwide, with extensive infrastructure and knowledge of asphalt production.",
+          "image": {
+            "src": "/assets/bitumen.jpg",
+            "alt": "Bitumen transport"
+          }
+        }
+      ]
+    },
+    "torrbulk": {
+      "breadcrumb": "Dry bulk",
+      "h1": "Dry bulk",
+      "lead": "Our customers in this segment are among the country's best-known and leading players in their respective product areas. This means very strict requirements for both the standard of our equipment and the competence of our drivers. We offer transport of most dry goods, such as animal feed, flour and grain.",
+      "body": [],
+      "image": {
+        "src": "/assets/card-torrbulk.jpg",
+        "alt": "Litra dry bulk transport"
+      },
+      "subServices": [
+        {
+          "title": "Animal feed",
+          "text": "Bulk transport of animal feed for agriculture.",
+          "image": {
+            "src": "/assets/kraftfor.jpg",
+            "alt": "Animal feed transport"
+          }
+        },
+        {
+          "title": "Flour",
+          "text": "Bulk transport of flour.",
+          "image": {
+            "src": "/assets/matmel.jpg",
+            "alt": "Flour transport"
+          }
+        }
+      ]
+    },
+    "logistikk": {
+      "breadcrumb": "Logistics & additional services",
+      "h1": "Logistics and additional services",
+      "lead": "We deliver reliable order handling, specialised workshop services, comprehensive operation and maintenance of equipment, certified propane-tank inspection and tailored terminal services.",
+      "body": [],
+      "image": {
+        "src": "/assets/card-logistikk.jpg",
+        "alt": "Litra logistics services"
+      },
+      "subServices": [
+        {
+          "title": "Orders, planning and invoicing",
+          "text": "Efficient order handling, transport planning and invoicing for our customers.",
+          "image": {
+            "src": "/assets/ordre-planlegging.jpg",
+            "alt": "Orders and planning"
+          }
+        },
+        {
+          "title": "Workshops",
+          "text": "Specialised workshop services for heavy vehicles.",
+          "image": {
+            "src": "/assets/verksteder.jpg",
+            "alt": "Workshop"
+          }
+        },
+        {
+          "title": "Operation of facilities and equipment",
+          "text": "Comprehensive operation and maintenance of facilities and equipment.",
+          "image": {
+            "src": "/assets/drift-utstyr.jpg",
+            "alt": "Facility operation"
+          }
+        },
+        {
+          "title": "Inspection and audits of propane tanks",
+          "text": "Certified inspections and audits of propane tanks.",
+          "image": {
+            "src": "/assets/kontroll-propan.jpg",
+            "alt": "Propane tank inspection"
+          }
+        },
+        {
+          "title": "Terminal services",
+          "text": "Tailored terminal services for efficient goods handling.",
+          "image": {
+            "src": "/assets/terminaltjenester.jpg",
+            "alt": "Terminal services"
+          }
+        }
+      ]
+    },
+    "miljo": {
+      "breadcrumb": "Environment / Recycling",
+      "h1": "Environment / Recycling",
+      "lead": "Litra has the specialist expertise and equipment required for environmental and recycling transport. We also have long experience transporting various types of special waste — including sludge, food waste and other organic waste. This enables us to offer favourable solutions covering most needs.",
+      "body": [],
+      "image": {
+        "src": "/assets/card-miljo.png",
+        "alt": "Litra environmental transport"
+      },
+      "subServices": [
+        {
+          "title": "Hook-lift trucks",
+          "text": "Flexible container handling with hook-lift trucks.",
+          "image": {
+            "src": "/assets/krokbiler.jpg",
+            "alt": "Hook-lift truck"
+          }
+        },
+        {
+          "title": "Compactor trucks",
+          "text": "Efficient waste handling with compactor trucks.",
+          "image": {
+            "src": "/assets/komprimatorbil.jpg",
+            "alt": "Compactor truck"
+          }
+        },
+        {
+          "title": "Skip-loader trucks",
+          "text": "Waste container handling with skip-loader trucks.",
+          "image": {
+            "src": "/assets/liftbil.jpg",
+            "alt": "Skip-loader truck"
+          }
+        }
+      ]
+    }
+  },
+  "companies": {
+    "breadcrumb": "Our companies",
+    "h1": "Our companies",
+    "lead": "The Litra group consists of the divisions Litra Energy Logistics AS and Litra Green Logistics AS, which hold the management and ownership of the operating businesses in the group structure. The companies have strong brand names, both individually and together.",
+    "body": [
+      "Litra AS places great emphasis on quality-assuring all transport in line with industry requirements, environmental considerations and customer expectations. Safe and precise deliveries — in terms of content, time and place — are therefore our most important success factors.",
+      "Litra is deeply committed to adopting new technology and alternative fuels, continuously creating more sustainable solutions within our business, and helping or enabling others to achieve the same."
+    ],
+    "isoHeading": "ISO-certified group",
+    "isoLead": "All wholly-owned transport companies in the Litra group are ISO-certified through our group certificate in the following standards:",
+    "isoItems": [
+      "NS-EN ISO 9001 — Quality",
+      "NS-EN ISO 14001 — Environment",
+      "NS-EN ISO 45001 — Occupational health & safety",
+      "NS-EN ISO 39001 — Road traffic safety"
+    ],
+    "listHeading": "Group companies",
+    "list": [
+      {
+        "name": "Litra AS",
+        "note": "Parent company — Rudshøgda"
+      },
+      {
+        "name": "Litra Energy Logistics AS",
+        "note": "Division — energy"
+      },
+      {
+        "name": "Litra Green Logistics AS",
+        "note": "Division — thermo and bulk"
+      },
+      {
+        "name": "Litra Termo AS",
+        "note": "Thermo transport"
+      },
+      {
+        "name": "Litra Gass AS",
+        "note": "Gas transport"
+      },
+      {
+        "name": "Litra Bulk AS",
+        "note": "Bulk transport"
+      },
+      {
+        "name": "Litra Nor AS",
+        "note": "Transport"
+      },
+      {
+        "name": "Martinsen Transport AS",
+        "note": "Tank transport"
+      },
+      {
+        "name": "Martinsen Transport AB",
+        "note": "Sweden"
+      },
+      {
+        "name": "Litra Gas AB",
+        "note": "Sweden"
+      },
+      {
+        "name": "Litra Danmark AS",
+        "note": "Denmark"
+      },
+      {
+        "name": "Litra Finland OY",
+        "note": "Finland"
+      },
+      {
+        "name": "Balder Bulk AS",
+        "note": "Bulk transport"
+      },
+      {
+        "name": "Pekas Eiendom AS",
+        "note": "Real estate"
+      }
+    ]
+  },
+  "about": {
+    "breadcrumb": "About us",
+    "h1": "About us",
+    "lead": "Litra AS was founded in 1917 and is one of Norway's largest transport groups.",
+    "intro": [
+      "Our business areas are mainly divided into transport of thermo goods, fuel, gas and various types of dry bulk. We have strong expertise in high-volume transport and tailored solutions.",
+      "In close cooperation with each customer, we find optimal solutions tailored to individual needs and requirements. With modern, flexible transport services we strive to strengthen our customers' efficiency — and thereby their profitability.",
+      "Throughout the group we place great emphasis on quality-assuring all transport in line with industry requirements, environmental considerations and customer expectations. We also focus on safe, precise deliveries — in terms of content, time and place."
+    ],
+    "historyHeading": "A modern carrier with long traditions",
+    "history": [
+      "With a history dating back to 1917, Litra is today one of Norway's oldest transport companies. Through over 100 years of continuous development, we have accumulated experience few others in our industry can match.",
+      "Litra AS is a consolidation and continuation of the traditional Gausdal Bilselskap AS and Lillehammer Ringsaker Bilruter AS, together with several other acquired and merged carriers in recent years. From offering transport services within a limited geographical area, Litra today performs a wide range of transport assignments across Scandinavia.",
+      "In addition to a comprehensive fleet of our own trucks, road trains and semi-trailers, Litra has standing cooperation agreements with other carriers. This gives us large total capacity, enabling us to take on even the largest and most demanding assignments."
+    ],
+    "historyImage": {
+      "src": "/assets/historikk-litra-biler.jpg",
+      "alt": "Litra vehicles through history"
+    },
+    "visionHeading": "Vision",
+    "visionStatement": "We will be the best at what we do — and we do our utmost!",
+    "visionItems": [
+      "Litra's business shall be characterised by solidity and a long-term perspective towards customers, employees, suppliers, partners and society.",
+      "Litra's activities shall be carried out safely, so that human life and health, the external environment and material assets are not harmed.",
+      "Litra's assignments shall be performed in accordance with applicable laws and regulations.",
+      "Litra's market position and profitability shall be secured through consistent, correct quality in the delivery of products and services, in line with customer requirements and expectations.",
+      "Litra's activities shall create security and motivation for all employees."
+    ]
+  },
+  "careers": {
+    "breadcrumb": "Careers",
+    "h1": "Careers",
+    "heading": "Want to work in one of Norway's largest transport companies?",
+    "body": [
+      "Our drivers are the company's most important resource, and all are professionals skilled in their field. It is therefore important to us that you as an employee feel secure and capable — for your own benefit and for our customers. We are proud of a culture where we follow up every individual, every kilometre and every day.",
+      "Through our vision and values, together with our policies and ethical guidelines, we strive to be the best at what we do and to do our utmost to meet our customers' requirements and expectations."
+    ],
+    "image": {
+      "src": "/assets/jobbe-her.jpg",
+      "alt": "Working at Litra"
+    },
+    "ctaHeading": "Open positions",
+    "ctaBody": "See our open positions and apply today.",
+    "ctaNote": "Open positions are posted on litra.no."
+  },
+  "contact": {
+    "breadcrumb": "Contact",
+    "h1": "Contact us",
+    "infoHeading": "Contact info",
+    "orgLabel": "Org. no.",
+    "phoneLabel": "Switchboard",
+    "visitLabel": "Visiting address",
+    "postLabel": "Postal address",
+    "emailLabel": "Email",
+    "invoiceLabel": "Invoices by email",
+    "personsHeading": "Group management and administration",
+    "groups": [
+      {
+        "name": "Group management",
+        "people": [
+          {
+            "name": "Vegard Narmo",
+            "title": "Group CEO / Managing director"
+          },
+          {
+            "name": "Anders Brenningen",
+            "title": "CFO"
+          },
+          {
+            "name": "John Reidar Grunnhov",
+            "title": "Marketing director"
+          },
+          {
+            "name": "Morten Tønjumshagen",
+            "title": "Director of sustainability, preparedness and quality"
+          },
+          {
+            "name": "Tormod Skarstad Sveen",
+            "title": "HR and IT director"
+          }
+        ]
+      },
+      {
+        "name": "Administration",
+        "people": [
+          {
+            "name": "Stein Rune Sandvold",
+            "title": "HR manager"
+          },
+          {
+            "name": "Ørjan Bråthen",
+            "title": "IT"
+          },
+          {
+            "name": "Henrik Kolsrud",
+            "title": "Technical manager"
+          },
+          {
+            "name": "Beate Frebel",
+            "title": "Financial controller"
+          },
+          {
+            "name": "Marit Vike Fauskerud",
+            "title": "Financial controller"
+          },
+          {
+            "name": "Barbro Marie Hagberg",
+            "title": "Payroll manager"
+          },
+          {
+            "name": "Tove Helen Taaje",
+            "title": "Payroll and HR controller"
+          },
+          {
+            "name": "Odd Are Krum",
+            "title": "Payroll officer"
+          }
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "breadcrumb": "Privacy",
+    "h1": "Privacy & cookies",
+    "lead": "How Litra AS processes personal data and uses cookies on this website.",
+    "sections": [
+      {
+        "heading": "Cookies",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "This website uses cookies. Necessary cookies are required for the site to function. Analytics cookies (Google Analytics) are only set with your consent, managed via Google Consent Mode v2."
+          },
+          {
+            "type": "p",
+            "text": "You can change your consent at any time via “Cookie settings” in the footer."
+          }
+        ]
+      },
+      {
+        "heading": "Data controller",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Litra AS (org. no. 911 943 441), Leinskogen 9B, 2360 Rudshøgda, Norway, is the data controller for personal data collected via this website. Privacy enquiries can be sent to post@litra.no."
+          }
+        ]
+      }
+    ]
+  }
+}

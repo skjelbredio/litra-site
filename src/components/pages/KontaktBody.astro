@@ -1,0 +1,63 @@
+---
+import { type Locale, ORG } from '../../config/site';
+import { t } from '../../i18n';
+import Breadcrumbs from '../Breadcrumbs.astro';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+
+const contact = t(locale, 'contact');
+const main = t(locale, 'offices.main');
+const groups = contact.groups;
+
+const pin = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a9099" stroke-width="1.8" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>`;
+const phone = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a9099" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>`;
+const mail = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a9099" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>`;
+---
+<Breadcrumbs locale={locale} routeKey="kontakt" title={contact.h1} crumbLabel={contact.breadcrumb} />
+
+{/* Contact info */}
+<section class="bg-white px-5 md:px-section-x py-11 md:py-section-y">
+  <div class="font-bold text-nav tracking-button uppercase text-brand mb-5">{contact.infoHeading}</div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4 max-w-[860px]">
+    <div class="flex items-start gap-[13px] text-body-lg leading-[1.5] text-content-strong">
+      <span class="shrink-0 mt-[3px]" set:html={pin}></span>
+      <span>{contact.visitLabel}:<br />{main.address}</span>
+    </div>
+    <div class="flex items-start gap-[13px] text-body-lg leading-[1.5] text-content-strong">
+      <span class="shrink-0 mt-[3px]" set:html={pin}></span>
+      <span>{contact.postLabel}:<br />{main.postAddress}</span>
+    </div>
+    <a href={main.phoneHref} class="flex items-center gap-[13px] text-body-lg leading-[1.5] text-content-body-strong hover:text-brand">
+      <span class="shrink-0" set:html={phone}></span>{contact.phoneLabel}: {main.phoneDisplay}
+    </a>
+    <a href={`mailto:${main.email}`} class="flex items-center gap-[13px] text-body-lg leading-[1.5] text-content-body-strong hover:text-brand">
+      <span class="shrink-0" set:html={mail}></span>{main.email}
+    </a>
+    <a href={`mailto:${ORG.invoiceEmail}`} class="flex items-center gap-[13px] text-body-lg leading-[1.5] text-content-body-strong hover:text-brand break-all">
+      <span class="shrink-0" set:html={mail}></span>{contact.invoiceLabel}: {ORG.invoiceEmail}
+    </a>
+    <div class="flex items-center gap-[13px] text-body-lg leading-[1.5] text-content-strong">
+      <span class="font-bold text-eyebrow tracking-label uppercase text-content-muted">{contact.orgLabel}</span> NO {ORG.orgNumber} MVA
+    </div>
+  </div>
+</section>
+
+{/* Contact persons */}
+<section class="px-5 md:px-section-x py-11 md:py-section-y bg-surface-light border-t border-line-light">
+  <h2 class="font-extrabold text-[27px] md:text-h2 leading-none uppercase m-0 mb-9 text-content-strong">{contact.personsHeading}</h2>
+
+  {groups.map((group: any, gi: number) => (
+    <>
+      <div class={`font-bold text-nav tracking-group uppercase text-content-strong ${gi === 0 ? 'mt-0' : 'mt-12'} mb-[18px] pb-[14px] border-b border-line-light`}>{group.name}</div>
+      <div class="grid grid-cols-1 md:grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-[18px]">
+        {group.people.map((p: any) => (
+          <div class="bg-white border border-line-light rounded-lg p-[26px_24px] flex flex-col">
+            <div class="font-bold text-body-lg leading-[1.2] text-content-strong mb-[6px]">{p.name}</div>
+            <div class="font-bold text-label leading-[1.3] tracking-[0.1em] uppercase text-brand min-h-[28px]">{p.title}</div>
+          </div>
+        ))}
+      </div>
+    </>
+  ))}
+</section>

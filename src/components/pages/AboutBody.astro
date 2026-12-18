@@ -1,0 +1,47 @@
+---
+import { type Locale } from '../../config/site';
+import { t } from '../../i18n';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import CtaSection from '../CtaSection.astro';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+
+const c = t(locale, 'about');
+const cta = t(locale, 'home.cta');
+---
+<Breadcrumbs locale={locale} routeKey="omOss" title={c.h1} crumbLabel={c.breadcrumb} />
+
+<section class="bg-white px-5 md:px-section-x py-11 md:py-section-y">
+  <div class="max-w-[760px]">
+    <p class="text-body-lg leading-[1.7] text-content-body-strong mt-0 mb-6">{c.lead}</p>
+    {c.intro.map((p: string) => (
+      <p class="text-body leading-[1.7] text-content-body mt-0 mb-4">{p}</p>
+    ))}
+  </div>
+</section>
+
+{/* History */}
+<section class="bg-surface-light px-5 md:px-section-x py-11 md:py-section-y border-t border-line-light">
+  <h2 class="font-extrabold text-[27px] md:text-h2 leading-none uppercase m-0 mb-7 text-content-strong">{c.historyHeading}</h2>
+  <div class="max-w-[760px]">
+    {c.history.map((p: string) => (
+      <p class="text-body leading-[1.7] text-content-body mt-0 mb-4">{p}</p>
+    ))}
+  </div>
+  <img src={c.historyImage.src} alt={c.historyImage.alt} width="2000" height="445" loading="lazy"
+       class="block w-full h-auto rounded-lg mt-8" />
+</section>
+
+{/* Vision */}
+<section class="bg-ink-850 px-5 md:px-section-x py-11 md:py-section-y">
+  <h2 class="font-extrabold text-[27px] md:text-h2 leading-none uppercase m-0 mb-5 text-white">{c.visionHeading}</h2>
+  <p class="font-bold text-h5 leading-[1.4] text-white max-w-[56ch] mt-0 mb-8">«{c.visionStatement}»</p>
+  <ul class="list-none m-0 p-0 grid grid-cols-1 md:grid-cols-2 gap-[14px]">
+    {c.visionItems.map((item: string) => (
+      <li class="bg-white/5 border border-white/[0.14] rounded-lg px-5 py-4 text-body-sm leading-[1.65] text-content-on-dark-body">{item}</li>
+    ))}
+  </ul>
+</section>
+
+<CtaSection locale={locale} heading={cta.heading} body={cta.body} />

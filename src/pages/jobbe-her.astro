@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CareersBody from '../components/pages/CareersBody.astro';
+import { seo } from '../i18n/seo';
+import { pageLd } from '../i18n/schema';
+
+const locale = 'nb';
+const meta = seo('jobbeHer', locale);
+const jsonLd = [pageLd(locale, 'WebPage', meta.title, 'jobbeHer')];
+---
+<BaseLayout locale={locale} routeKey="jobbeHer" title={meta.title} description={meta.description} ogImage={meta.ogImage} jsonLd={jsonLd}>
+  <CareersBody locale={locale} />
+</BaseLayout>

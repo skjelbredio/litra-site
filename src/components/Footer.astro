@@ -1,0 +1,73 @@
+---
+import { type Locale, ORG, TJENESTER_CHILDREN } from '../config/site';
+import { t, routePath } from '../i18n';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+
+const tagline = t(locale, 'footer.tagline');
+const org = t(locale, 'footer.org');
+const main = t(locale, 'offices.main');
+const servicesHeading = t(locale, 'footer.servicesHeading');
+const contactHeading = t(locale, 'footer.contactHeading');
+const invoiceEmailLabel = t(locale, 'footer.invoiceEmailLabel');
+const links = t(locale, 'footer.links');
+const copyright = t(locale, 'site.copyright');
+
+// service links for footer
+const CONTENT_KEY: Record<string, string> = {
+  tjenesterTermo: 'termo', tjenesterGass: 'gass', tjenesterTank: 'tank',
+  tjenesterTorrbulk: 'torrbulk', tjenesterLogistikk: 'logistikk', tjenesterMiljo: 'miljo',
+};
+const serviceKeys = TJENESTER_CHILDREN.map((rk) => ({
+  route: rk,
+  label: t(locale, `serviceDetail.${CONTENT_KEY[rk]}.breadcrumb`),
+}));
+
+// Split "Street 1, 1234 Place[, Country]" → ["Street 1", "1234 Place, Country"].
+const splitAddress = (addr: string): string[] => {
+  const i = addr.indexOf(',');
+  return i === -1 ? [addr] : [addr.slice(0, i).trim(), addr.slice(i + 1).trim()];
+};
+const mainAddr = splitAddress(main.address);
+---
+<footer class="bg-surface-light border-t-accent border-brand-red px-5 md:px-section-x pt-14 pb-10">
+  <div class="grid grid-cols-1 md:grid-cols-[1.2fr_1fr_1fr] gap-10 mb-10">
+    <div>
+      <div class="inline-flex mb-[18px]">
+        <img src="/assets/logo-litra.png" alt="Litra AS" width="164" height="42" class="block w-[164px] h-auto" />
+      </div>
+      <p class="text-body-sm text-content-body max-w-prose-narrow m-0">{tagline}</p>
+      <p class="text-body-sm text-content-body max-w-prose-narrow mt-[10px] mb-0">{org}</p>
+    </div>
+
+    <div>
+      <div class="font-bold text-nav tracking-button uppercase text-content-strong mb-4">{servicesHeading}</div>
+      <ul class="list-none m-0 p-0 text-body-sm leading-[2.1] text-content-body">
+        {serviceKeys.map((s) => (
+          <li><a href={routePath(s.route, locale)} class="hover:text-brand">{s.label}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <div class="font-bold text-nav tracking-button uppercase text-content-strong mb-4">{contactHeading}</div>
+      <address class="not-italic text-body-sm leading-[1.9] text-content-body">
+        {mainAddr[0]}<br />
+        {mainAddr[1] && (<>{mainAddr[1]}<br /></>)}
+        <a href={main.phoneHref} class="hover:text-brand">{main.phoneDisplay}</a><br />
+        <a href={`mailto:${main.email}`} class="hover:text-brand">{main.email}</a><br />
+        <span class="text-content-muted">{invoiceEmailLabel}:</span><br />
+        <a href={`mailto:${ORG.invoiceEmail}`} class="hover:text-brand break-all">{ORG.invoiceEmail}</a>
+      </address>
+    </div>
+  </div>
+
+  <div class="flex flex-wrap gap-[10px] py-6 border-t border-b border-line-light items-center">
+    <a href={routePath('personvern', locale)} class="inline-flex items-center font-semibold text-label tracking-label uppercase text-content-body-strong border border-line-mid px-[14px] py-[9px] rounded-xs hover:border-brand hover:text-brand">{links.privacy}</a>
+    {/* Cookie settings — reopens the consent dialog */}
+    <button type="button" data-cc-open class="inline-flex items-center font-semibold text-label tracking-label uppercase text-content-body-strong border border-line-mid px-[14px] py-[9px] rounded-xs hover:border-brand hover:text-brand cursor-pointer bg-transparent">{links.cookieSettings}</button>
+  </div>
+
+  <div class="mt-6 font-medium text-[12px] leading-[1.5] tracking-[0.04em] text-content-muted">{copyright}</div>
+</footer>
